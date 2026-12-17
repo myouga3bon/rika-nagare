@@ -3686,6 +3686,39 @@ const route=()=>{const h=decodeURIComponent(location.hash.slice(1));const isMap=
 addEventListener('hashchange',route);route();
 }
 
+// MPA：スマホで音声が途中で切れないための共通プレーヤー（2026-12-18）
+// ・audio 要素を1つだけ使い回す（iPhone は最初のタッチで許可された要素しか、あとから自動で鳴らせない）
+// ・電波が切れて止まったら、同じ位置から3回までやり直す（8秒以上止まったときも）
+// ・次の音声を先に読みこんでおく（warm）
+// ・画面を消す／ほかのアプリから戻ったとき、とちゅうなら続きを鳴らす
+window.MPA=window.MPA||(()=>{
+ const el=new Audio();el.preload='auto';el.setAttribute('playsinline','');
+ const SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+ let cur=null,unlocked=false,wd=0;
+ const unlock=()=>{if(unlocked||cur)return;unlocked=true;try{el.src=SIL;const p=el.play();p&&p.catch(()=>{unlocked=false})}catch(e){unlocked=false}};
+ ['touchend','pointerup','click','keydown'].forEach(t=>addEventListener(t,unlock,{capture:true,passive:true}));
+ const clearWd=()=>{clearTimeout(wd);wd=0};
+ const retry=h=>{if(cur!==h)return;clearWd();if(h.tries>=3){const f=h.fail;cur=null;el.pause();f&&f();return}h.tries++;
+  const t=el.currentTime||h.t||0;el.src=h.src+(h.src.includes('?')?'&':'?')+'r='+h.tries;
+  el.addEventListener('loadedmetadata',()=>{if(cur!==h)return;try{el.currentTime=t}catch(e){}},{once:true});
+  el.playbackRate=h.rate;el.defaultPlaybackRate=h.rate;el.play().catch(()=>{})};
+ el.addEventListener('ended',()=>{const h=cur;if(!h)return;clearWd();cur=null;h.end&&h.end()});
+ el.addEventListener('error',()=>{if(cur&&el.src!==SIL)retry(cur)});
+ el.addEventListener('waiting',()=>{const h=cur;if(!h)return;clearWd();wd=setTimeout(()=>retry(h),8000)});
+ el.addEventListener('stalled',()=>{const h=cur;if(!h||wd)return;wd=setTimeout(()=>retry(h),8000)});
+ el.addEventListener('playing',()=>{clearWd();if(cur){cur.t=el.currentTime;el.playbackRate=cur.rate}});
+ el.addEventListener('timeupdate',()=>{if(cur&&el.currentTime>0)cur.t=el.currentTime});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cur&&el.paused&&!el.ended)el.play().catch(()=>{})});
+ const api={el,
+  play(src,rate,end,fail){api.stop();const h={src,rate:rate||1,end,fail,tries:0,t:0};cur=h;unlocked=true;
+   el.src=src;el.playbackRate=h.rate;el.defaultPlaybackRate=h.rate;
+   return el.play().catch(e=>{if(cur!==h)return;if(e&&e.name==='NotAllowedError'){cur=null;throw e}})},
+  rate(r){el.playbackRate=r;el.defaultPlaybackRate=r;if(cur)cur.rate=r},
+  stop(){clearWd();cur=null;try{el.pause()}catch(e){}},
+  get busy(){return !!cur},
+  warm(src){try{fetch(src,{priority:'low'}).catch(()=>{})}catch(e){}}};
+ return api})();
+
 let RATE=0.9;try{const r=parseFloat(localStorage.getItem('nagare-rate2'));if([0.8,0.9,1,1.1].includes(r))RATE=r}catch(x){}
 {const b=document.getElementById('spdBtn'),mn=document.getElementById('spdM'),vv=document.getElementById('spdV');
  const show=()=>{vv.textContent=RATE.toFixed(1)+'倍';mn.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.r===RATE))};
@@ -3702,7 +3735,7 @@ const pick=()=>{if(!ss)return;const v=ss.getVoices().filter(x=>/^ja/i.test(x.lan
 if(ss){pick();ss.onvoiceschanged=pick}
 let run=null,lastP=null;
 const segs=p=>{if(p._sg)return p._sg;const sg=[[]];const w=n=>{for(const c of [...n.childNodes]){if(c.nodeType===3){const t=c.textContent;if(!t.trim()&&!t.length)continue;const f=document.createDocumentFragment();for(const ch of t){if(/\s/.test(ch)){f.appendChild(document.createTextNode(ch));continue}const s=document.createElement('span');s.className='uc';s.textContent=ch;f.appendChild(s);sg[sg.length-1].push(s)}c.replaceWith(f)}else if(c.nodeType===1){if(c.tagName==='RT')continue;if(c.matches('button.w.k')){sg.push([]);continue}w(c)}}};w(p);p._sg=sg;return sg};
-let tm=null,aud=null,raf=0;document.addEventListener('nrate',()=>{if(aud)aud.playbackRate=RATE});
+let tm=null,aud=null,raf=0;document.addEventListener('nrate',()=>{if(aud)MPA.rate(RATE)});
 const ulStop=()=>{if(tm){clearInterval(tm);tm=null}};
 
 const exb=document.createElement('div');exb.className='exb';exb.hidden=true;document.body.appendChild(exb);
@@ -3711,7 +3744,7 @@ const showEx=(it,sec)=>{exb.innerHTML='<b>プラス</b>'+it.t.replace(/[&<>]/g,c
  const fl=sec.querySelector('[aria-label^="流れ"]').getBoundingClientRect(),st=sec.querySelector('.st').getBoundingClientRect(),pr=it.p.getBoundingClientRect();
  const bg=' big';if(fl.left>st.right-4){exb.className='exb side'+bg;exb.style.width=(fl.width-24)+'px';exb.style.left=(fl.left+scrollX+12)+'px';exb.style.top=(pr.top+scrollY)+'px';exb.style.bottom=''}
  else{exb.className='exb dock'+bg;exb.style.width='';exb.style.left='';exb.style.top=''}};
-const stop=()=>{if(window.ZF)ZF.hide();if(ss)ss.cancel();if(aud){aud.pause();aud=null}if(raf){cancelAnimationFrame(raf);raf=0}hideEx();lastP=null;if(run){run.btn.classList.remove('on');run.btn.querySelector('i').innerHTML=SPK;ulStop();run.sec.querySelectorAll('.rd,.say,.ul').forEach(x=>x.classList.remove('rd','say','ul'));run=null}};
+const stop=()=>{if(window.ZF)ZF.hide();if(ss)ss.cancel();if(aud){MPA.stop();aud=null}if(raf){cancelAnimationFrame(raf);raf=0}hideEx();lastP=null;if(run){run.btn.classList.remove('on');run.btn.querySelector('i').innerHTML=SPK;ulStop();run.sec.querySelectorAll('.rd,.say,.ul').forEach(x=>x.classList.remove('rd','say','ul'));run=null}};
 const items=(sec,ci)=>{const out=[];const ps=[...sec.querySelectorAll('.st > p, .st > .why')];const ex=(E.ex&&E.ex[ci])||[];
  const walk=(n,p)=>{for(const c of n.childNodes){if(c.nodeType===3){const t=c.textContent.trim();if(t)out.push({t,p})}else if(c.nodeType===1){if(c.tagName==='RT')continue;if(c.matches('button.w.k')){out.push({w:c.dataset.w,el:c,p});continue}walk(c,p)}}};
  const vo=(E.vo&&E.vo[ci])||[];
@@ -3734,9 +3767,9 @@ const playA=(btn,sec,ci)=>{const q=items(sec,ci),ps=[...sec.querySelectorAll('.s
    for(const x of st){if(t<x.s[0])continue;if(!x.on){x.on=true;if(x.it.el){sec.querySelectorAll('.say').forEach(y=>y.classList.remove('say'));x.it.el.classList.add('open','say');window.FLASH&&FLASH(x.it.el)}}
     if(x.chars.length){const f=Math.min(1,(t-x.s[0])/Math.max(.05,x.s[1]-x.s[0]));const n=Math.ceil(x.chars.length*f);for(;x.done<n;x.done++)x.chars[x.done].classList.add('ul')}}
    raf=requestAnimationFrame(tick)};
-  aud=new Audio('audio/'+E.id+'/'+c.f);aud.playbackRate=RATE;aud.defaultPlaybackRate=RATE;aud.onended=()=>{if(run!==me)return;for(const x of st){x.on=true;for(;x.done<x.chars.length;x.done++)x.chars[x.done].classList.add('ul');if(x.it.el)x.it.el.classList.add('open')}cancelAnimationFrame(raf);raf=0;aud=null;if(window.ZF&&ZF.open&&ZF.n!==z0){setTimeout(()=>{if(run!==me)return;ZF.hide();setTimeout(next,250)},3000);return}setTimeout(next,(g[0].ex?350:250)*2)};
-  aud.onerror=()=>{if(run===me){aud=null;setTimeout(next,50)}};
-  aud.play().then(()=>{raf=requestAnimationFrame(tick)}).catch(()=>{stop()})};
+  if(clips[gi])MPA.warm('audio/'+E.id+'/'+clips[gi].f);
+  const onEnd=()=>{if(run!==me)return;for(const x of st){x.on=true;for(;x.done<x.chars.length;x.done++)x.chars[x.done].classList.add('ul');if(x.it.el)x.it.el.classList.add('open')}cancelAnimationFrame(raf);raf=0;aud=null;if(window.ZF&&ZF.open&&ZF.n!==z0){setTimeout(()=>{if(run!==me)return;ZF.hide();setTimeout(next,250)},3000);return}setTimeout(next,(g[0].ex?350:250)*2)};
+  aud=MPA.el;MPA.play('audio/'+E.id+'/'+c.f,RATE,onEnd,()=>{if(run===me){aud=null;setTimeout(next,50)}}).then(()=>{if(run===me)raf=requestAnimationFrame(tick)}).catch(()=>{if(run===me)stop()})};
  next()};
 const play=(btn)=>{const sec=btn.closest('.ch'),ci=[...sec.parentNode.children].indexOf(sec);stop();if(A()){playA(btn,sec,ci);return}if(!ss){alertBox(btn);return}
  const q=items(sec,ci);run={btn,sec};const me=run;btn.classList.add('on');btn.querySelector('i').innerHTML=STP;
@@ -3771,13 +3804,13 @@ const card=document.createElement('div');card.className='qzc';card.hidden=true;
 card.innerHTML='<div class="qzt"></div><div class="qzm"></div><div class="qzbtn"></div><button type="button" class="qzx" aria-label="クイズをとめる">■ とめる</button>';
 document.body.appendChild(card);
 const T=card.querySelector('.qzt'),M=card.querySelector('.qzm'),B=card.querySelector('.qzbtn');
-function play(k,txt,cb){const me=run;if(aud){aud.onended=null;aud.pause()}
- const a=new Audio('audio/quiz/'+UID+'/'+k+'.mp3');a.playbackRate=rate();a.defaultPlaybackRate=rate();aud=a;
+function play(k,txt,cb){const me=run;if(aud){MPA.stop()}
+ const a={};aud=a;
  const done=()=>{if(run!==me||aud!==a)return;aud=null;cb&&cb()};
- a.onended=done;a.onerror=()=>{if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(txt||'');u.lang='ja-JP';u.rate=rate();u.onend=done;speechSynthesis.speak(u)}else setTimeout(done,1500)};
- a.play().catch(a.onerror)}
+ const fb=()=>{if(run!==me||aud!==a)return;if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(txt||'');u.lang='ja-JP';u.rate=rate();u.onend=done;speechSynthesis.speak(u)}else setTimeout(done,1500)};
+ MPA.play('audio/quiz/'+UID+'/'+k+'.mp3',rate(),done,fb).catch(fb)}
 function clean(){document.querySelectorAll('.qzon').forEach(x=>x.classList.remove('qzon'));document.querySelectorAll('.qzbox').forEach(x=>x.classList.remove('qzbox'))}
-function stop(){run++;window.FXSTOP&&FXSTOP();clearTimeout(tm);if(aud){aud.onended=null;aud.pause();aud=null}try{speechSynthesis.cancel()}catch(e){}st=null;window.QZACTIVE=false;card.hidden=true;clean();document.querySelectorAll('.qzs').forEach(b=>b.textContent='▶ スタート')}
+function stop(){run++;window.FXSTOP&&FXSTOP();clearTimeout(tm);if(aud){MPA.stop();aud=null}try{speechSynthesis.cancel()}catch(e){}st=null;window.QZACTIVE=false;card.hidden=true;clean();document.querySelectorAll('.qzs').forEach(b=>b.textContent='▶ スタート')}
 card.querySelector('.qzx').onclick=stop;card.addEventListener('click',e=>{if(e.target.closest('.qzx,.qza'))return;if(st&&st.ph==='q')reveal()});
 function place(){if(card.hidden||!st)return;const f=flBox(st.c);if(!f)return;const r=f.getBoundingClientRect(),sr=f.closest('.ch').getBoundingClientRect(),av=r.left-sr.left-4;
  if(st.ph==='big'||innerWidth<760||av<300){card.classList.remove('side');card.style.left=card.style.top=card.style.width='';return}
