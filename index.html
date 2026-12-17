@@ -86,7 +86,7 @@ button.w{font:inherit;color:inherit;background:none;border:0;padding:0 1px;margi
 button.w.k{color:var(--red);font-weight:700}
 button.w.on{background:#dff3e6}
 .hide button.w.k:not(.open){text-decoration-color:transparent}
-.hide button.w.k:not(.open) .bs{color:transparent;background:#dbeefa;outline:2px dashed #5b9fd6;outline-offset:-2px;border-radius:4px}
+.hide button.w.k:not(.open) .bs{color:transparent;background:#dbeefa;outline:1.7px dashed #5b9fd6;outline-offset:-1.7px;border-radius:4px}
 ruby rt{font-size:.58em;font-weight:700;color:var(--muted);letter-spacing:0}
 button.w.k rt{color:var(--red)}
 .hide button.w.k:not(.open) rt{color:transparent}
@@ -111,11 +111,7 @@ button.w.k .bs.sh{padding:.22em .45em}
 .bs::before{content:attr(data-n);position:absolute;left:-5px;top:-9px;font:900 10px/1 var(--display);color:#1f5fa8;background:#fff;border:1px solid #5b9fd6;border-radius:6px;padding:1px 3px;display:none}
 .hide button.w.k:not(.open) .bs::before{display:block}
 
-.chase{position:absolute;left:max(8px,env(safe-area-inset-left,0px));top:0;z-index:6;width:44px;padding:26px 0;border-radius:999px;background:var(--orange);border:2.5px solid var(--brown);box-shadow:0 3px 0 var(--brown);writing-mode:vertical-rl;text-orientation:upright;font:900 20px/1 var(--display);letter-spacing:.12em;color:var(--fg);display:flex;align-items:center;justify-content:center;will-change:transform;cursor:pointer}
-.chase{transition:opacity .25s}.chase.sw{opacity:0}
-.chase small{font-size:12px;letter-spacing:0;margin-top:8px;color:var(--muted);text-combine-upright:all}
-body{padding-left:max(64px,env(safe-area-inset-left,0px))}
-@media(max-width:600px){.chase{width:34px;font-size:16px;padding:12px 0}body{padding-left:48px}}
+body{padding-left:max(16px,env(safe-area-inset-left,0px))}
 footer{color:var(--muted);font-size:14px}
 @media(max-width:760px){.ch{grid-template-columns:minmax(0,1fr);gap:12px}.ctl .in{grid-template-columns:minmax(0,1fr)}.ctl .l,.ctl .rl{display:none}.ctl .r{justify-content:flex-end}}
 @media(max-width:600px){.tl .ev{font-size:11px}.tl .ev .y{font-size:13px}.tl .ev .lb{display:none}.tl{height:110px}.tl .bar{top:50px}.tl .ev{bottom:calc(100% - 60px)}.tl .ev.dn{top:45px}}
@@ -149,13 +145,12 @@ footer{color:var(--muted);font-size:14px}
 .lb .x{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:var(--fg);color:#fff;font-size:22px}
 /* みや指定 2026-12-16：見出し小さく・追いかけバーなし・あらすじを低く */
 h1{font-size:clamp(18px,3.5vw,28px)}
-.chase{display:none!important}
 body{padding-left:max(16px,env(safe-area-inset-left,0px))!important}
 .sum{padding-top:12px;padding-bottom:12px}
 .sum h2{font-size:18px;margin-bottom:2px}
 .catch{margin:0 0 4px!important;font-size:clamp(14px,1.9vw,16px)!important;line-height:1.5!important}
 .beats{padding:14px 6px 8px;gap:16px}
-.beats li{min-height:0;margin-top:calc(var(--i)*5px);padding:18px 10px 20px}
+.beats li{min-height:0;margin-top:calc(var(--i)*4.5px);padding:18px 10px 20px}
 .beats li::before{bottom:3px;font-size:11px}
 .beats .n{top:-13px;width:28px;height:28px;margin-left:-14px;font-size:14px}
 .beats strong{font-size:14.5px;line-height:1.35}
@@ -219,10 +214,10 @@ button.w.say:not(.k) .bs::after,button.w.say .bs.sh::after{left:-3px;right:-3px}
 /* 図の光る場所（空欄・読み上げと連動） */
 .figs .fw{position:relative;display:block}
 .figs .hs{position:absolute;border-radius:7px;pointer-events:none;opacity:0;margin:-4px;padding:4px;box-sizing:content-box}
-.figs .hs.fl{opacity:1;background:rgba(255,236,90,.38);box-shadow:0 0 0 3px #e2483d,0 0 12px 4px rgba(226,72,61,.55);animation:hsp .6s ease-in-out 5 alternate,hso 3.4s linear forwards}
-@keyframes hsp{from{box-shadow:0 0 0 3px #e2483d,0 0 4px 1px rgba(226,72,61,.35)}to{box-shadow:0 0 0 3px #e2483d,0 0 16px 7px rgba(226,72,61,.7)}}
+.figs .hs.fl{opacity:1;background:rgba(255,236,90,.38);box-shadow:0 0 0 3px #ff5a1f,0 0 12px 4px rgba(255,90,31,.55);animation:hsp .6s ease-in-out 5 alternate,hso 3.4s linear forwards}
+@keyframes hsp{from{box-shadow:0 0 0 3px #ff5a1f,0 0 4px 1px rgba(255,90,31,.35)}to{box-shadow:0 0 0 3px #ff5a1f,0 0 16px 7px rgba(255,90,31,.7)}}
 @keyframes hso{0%,85%{opacity:1}100%{opacity:0}}
-.figs figure.foc .zm{border-color:#e2483d;box-shadow:0 0 0 3px rgba(226,72,61,.25)}
+.figs figure.foc .zm{border-color:#ff5a1f;box-shadow:0 0 0 3px rgba(255,90,31,.25)}
 
 .figs .hsv{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .figs .hsv g{opacity:0}
@@ -232,7 +227,7 @@ button.w.say:not(.k) .bs::after,button.w.say .bs.sh::after{left:-3px;right:-3px}
 @keyframes hsd{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes hsb{to{opacity:.5}}
 /* 図の拡大（u01で試し中）：流れボックスに重ねる */
-.zf{position:fixed;z-index:60;background:#fff;border:3px solid #e2483d;border-radius:16px;box-shadow:0 6px 0 var(--brown),0 10px 30px rgba(0,0,0,.25);padding:10px 10px 6px;max-height:calc(100vh - 20px);overflow:auto}
+.zf{position:fixed;z-index:60;background:#fff;border:3px solid #ff5a1f;border-radius:16px;box-shadow:0 6px 0 var(--brown),0 10px 30px rgba(0,0,0,.25);padding:10px 10px 6px;max-height:calc(100vh - 20px);overflow:auto}
 .zf .figs{display:block;margin:0}
 .zf .fw{display:block;position:relative}
 .zf img{display:block;width:100%;height:auto;border-radius:8px}
@@ -249,23 +244,28 @@ button.w.say:not(.k) .bs::after,button.w.say .bs.sh::after{left:-3px;right:-3px}
 .zf .hs.fl.c1{box-shadow:0 0 0 3px #14b4ff,0 0 12px 4px rgba(20,180,255,.5);background:rgba(150,225,255,.4);animation:hspb .6s ease-in-out infinite alternate}
 .zf .hs.fl.c2{box-shadow:0 0 0 3px #2ee05a,0 0 12px 4px rgba(46,224,90,.5);background:rgba(170,255,190,.4);animation:hspg .6s ease-in-out infinite alternate}
 .zf .hs.fl.c3{box-shadow:0 0 0 3px #ff4fd8,0 0 12px 4px rgba(255,79,216,.5);background:rgba(255,180,240,.4);animation:hspv .6s ease-in-out infinite alternate}
-.zf .hs.fl.c4{box-shadow:0 0 0 3px #ff9a1a,0 0 12px 4px rgba(255,154,26,.5);background:rgba(255,215,150,.4);animation:hspo .6s ease-in-out infinite alternate}
+.zf .hs.fl.c4{box-shadow:0 0 0 3px #ffc400,0 0 12px 4px rgba(255,196,0,.5);background:rgba(255,235,140,.4);animation:hspo .6s ease-in-out infinite alternate}
 @keyframes hspb{from{box-shadow:0 0 0 3px #14b4ff,0 0 4px 1px rgba(20,180,255,.3)}to{box-shadow:0 0 0 3px #14b4ff,0 0 16px 7px rgba(20,180,255,.65)}}
 @keyframes hspg{from{box-shadow:0 0 0 3px #2ee05a,0 0 4px 1px rgba(46,224,90,.3)}to{box-shadow:0 0 0 3px #2ee05a,0 0 16px 7px rgba(46,224,90,.65)}}
 @keyframes hspv{from{box-shadow:0 0 0 3px #ff4fd8,0 0 4px 1px rgba(255,79,216,.3)}to{box-shadow:0 0 0 3px #ff4fd8,0 0 16px 7px rgba(255,79,216,.65)}}
-@keyframes hspo{from{box-shadow:0 0 0 3px #ff9a1a,0 0 4px 1px rgba(255,154,26,.3)}to{box-shadow:0 0 0 3px #ff9a1a,0 0 16px 7px rgba(255,154,26,.65)}}
+@keyframes hspo{from{box-shadow:0 0 0 3px #ffc400,0 0 4px 1px rgba(255,196,0,.3)}to{box-shadow:0 0 0 3px #ffc400,0 0 16px 7px rgba(255,196,0,.65)}}
 .zf .hsv g.c1:not(.cb) ellipse,.zf .hsv g.c1:not(.cb) .ln{stroke:#14b4ff}.zf .hsv g.c1:not(.cb) .hd{fill:#14b4ff}.zf .hsv g.c1 ellipse{fill:rgba(150,225,255,.4)}
 .zf .hsv g.c2:not(.cb) ellipse,.zf .hsv g.c2:not(.cb) .ln{stroke:#2ee05a}.zf .hsv g.c2:not(.cb) .hd{fill:#2ee05a}.zf .hsv g.c2 ellipse{fill:rgba(170,255,190,.4)}
 .zf .hsv g.c3:not(.cb) ellipse,.zf .hsv g.c3:not(.cb) .ln{stroke:#ff4fd8}.zf .hsv g.c3:not(.cb) .hd{fill:#ff4fd8}.zf .hsv g.c3 ellipse{fill:rgba(255,180,240,.4)}
-.zf .hsv g.c4:not(.cb) ellipse,.zf .hsv g.c4:not(.cb) .ln{stroke:#ff9a1a}.zf .hsv g.c4:not(.cb) .hd{fill:#ff9a1a}.zf .hsv g.c4 ellipse{fill:rgba(255,215,150,.4)}
+.zf .hsv g.c4:not(.cb) ellipse,.zf .hsv g.c4:not(.cb) .ln{stroke:#ffc400}.zf .hsv g.c4:not(.cb) .hd{fill:#ffc400}.zf .hsv g.c4 ellipse{fill:rgba(255,235,140,.4)}
 /* プラスの吹き出し（①で試し中）：本文なみの大きさ・水色の字 */
 .exb.big{font-size:17px;line-height:1.8;padding:12px 18px;border:3px solid #39b4ea;box-shadow:0 3px 0 #39b4ea;color:#1597d4;font-weight:700}
 .exb.big b{background:#cdeefc;color:#0b78ad;font-size:14px}
 .exb.big.side::before{border-right-color:#39b4ea}
+
+/* 4教科共通（2026-12-17）：教科名タイトル＋ほかの教科ボタン */
+.ebx{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sib{font:800 12px var(--display);text-decoration:none;color:var(--fg);border:2px solid var(--brown);border-radius:999px;padding:1px 10px;box-shadow:0 2px 0 var(--brown)}
+.sib.kou{background:#bcdcf3}.sib.chi{background:#c3e5cd}.sib.rek{background:#f6cfa5}
+.sib:hover{transform:translateY(1px);box-shadow:0 1px 0 var(--brown)}
 </style>
 </head>
 <body>
-<button type="button" class="chase" id="chase" aria-label="ページの先頭へ">！</button>
 <div class="wrap">
  <div class="topr"><div class="spdw"><button type="button" class="spdb" id="spdBtn" aria-haspopup="true" aria-expanded="false" aria-label="読み上げの速さ"><i></i><span id="spdV">0.9倍</span></button>
   <div class="spdm" id="spdM" hidden><p>読み上げの速さ</p><button type="button" data-r="0.8">0.8倍</button><button type="button" data-r="0.9">0.9倍</button><button type="button" data-r="1">1.0倍</button><button type="button" data-r="1.1">1.1倍</button></div></div>
@@ -284,6 +284,7 @@ button.w.say:not(.k) .bs::after,button.w.say .bs.sh::after{left:-3px;right:-3px}
   </ul>
  </div>
  <section class="hero">
+  <div class="eyebrow ebx"><span>中学理科　単元別の流れ</span><a class="sib kou" href="https://myouga3bon.github.io/koumin-nagare/">公民の流れ</a><a class="sib chi" href="https://myouga3bon.github.io/chiri-nagare/">地理の流れ</a><a class="sib rek" href="https://myouga3bon.github.io/rekishi-nagare/">歴史の流れ</a></div>
   <nav class="nav scroll" id="nav" aria-label="単元をえらぶ"></nav>
   <div class="ttl"><h1><span class="pill" id="pill"></span>の流れ</h1><span class="mpt" id="mpt"></span></div>
   <p id="lead"></p>
@@ -3406,14 +3407,14 @@ const HSP=n=>{const h=(typeof HS!=='undefined'&&HS[n])||{};const D=(typeof HSD!=
  const head=(x1,y1,x0,y0,s)=>{const a=Math.atan2(y1-y0,x1-x0),L=s*3.2,B=s*2;return `${x1},${y1} ${(x1-L*Math.cos(a)+B*Math.sin(a)).toFixed(1)},${(y1-L*Math.sin(a)-B*Math.cos(a)).toFixed(1)} ${(x1-L*Math.cos(a)-B*Math.sin(a)).toFixed(1)},${(y1-L*Math.sin(a)+B*Math.cos(a)).toFixed(1)}`};
  for(const [w,bs] of Object.entries(h))for(const b of bs){
   if(Array.isArray(b)){box+=`<i class="hs" data-k="${esc(w)}" style="left:${f(b[0])};top:${f(b[1])};width:${f(b[2]-b[0])};height:${f(b[3]-b[1])}"></i>`;continue}
-  if(b.o){const p=b.o;svg+=`<g data-k="${esc(w)}"><ellipse class="bl" cx="${X((p[0]+p[2])/2)}" cy="${Y((p[1]+p[3])/2)}" rx="${X((p[2]-p[0])/2)}" ry="${Y((p[3]-p[1])/2)}" fill="rgba(255,236,90,.35)" stroke="#e2483d" stroke-width="${(U*.008).toFixed(1)}"/></g>`;continue}
-  if(b.a){const p=b.a,x0=+X(p[0]),y0=+Y(p[1]),x1=+X(p[2]),y1=+Y(p[3]),zf=E&&E.zf,c=b.c==='b'?'#1f6fd1':(zf?'#ff8c00':'#e2483d'),s=U*.011*(zf?2:1),hs0=U*.011*(zf?1.35:1);
+  if(b.o){const p=b.o;svg+=`<g data-k="${esc(w)}"><ellipse class="bl" cx="${X((p[0]+p[2])/2)}" cy="${Y((p[1]+p[3])/2)}" rx="${X((p[2]-p[0])/2)}" ry="${Y((p[3]-p[1])/2)}" fill="rgba(255,236,90,.35)" stroke="#ff5a1f" stroke-width="${(U*.008).toFixed(1)}"/></g>`;continue}
+  if(b.a){const p=b.a,x0=+X(p[0]),y0=+Y(p[1]),x1=+X(p[2]),y1=+Y(p[3]),zf=E&&E.zf,c=b.c==='b'?'#1f6fd1':(zf?'#ff8c00':'#ff5a1f'),s=U*.011*(zf?2:1),hs0=U*.011*(zf?1.35:1);
    const hd=(b.d===2?`<polygon class="hd" points="${head(x0,y0,x1,y1,hs0)}" fill="${c}"/>`:'')+`<polygon class="hd" points="${head(x1,y1,x0,y0,hs0)}" fill="${c}"/>`;
    svg+=`<g data-k="${esc(w)}"${b.c==='b'?' class="cb"':''}><line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#fff" stroke-width="${(s*2).toFixed(1)}" stroke-linecap="round" opacity=".8"/><line class="ln bl" pathLength="1" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${c}" stroke-width="${s.toFixed(1)}" stroke-linecap="round"/>${hd}</g>`}}
  return box+(svg?`<svg class="hsv" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${svg}</svg>`:'')};
 const R=s=>s.replace(/\[\[(.+?)\]\]/g,(m,w)=>btnW(w));
 const RB=s=>s.replace(/\{(.+?)\}/g,(m,w)=>{const g=G[w];return g&&g[0]?`<b><ruby>${esc(w)}<rt>${esc(g[0])}</rt></ruby></b>`:`<b>${esc(w)}</b>`});
-const nav=$('#nav'),pop=$('#pop'),m=$('#chs'),tl=$('#tl'),lk=$('#lk'),links=$('#links'),ch=$('#chase');
+const nav=$('#nav'),pop=$('#pop'),m=$('#chs'),tl=$('#tl'),lk=$('#lk'),links=$('#links');
 nav.innerHTML=ERAS.map(e=>`<a href="#${e.id}" data-id="${e.id}">${esc(e.nav||e.name)}</a>`).join('');
 let cur=null;
 const close=()=>{pop.hidden=true;if(cur){cur.classList.remove('on');cur.setAttribute('aria-expanded','false')}cur=null};
@@ -3434,7 +3435,7 @@ const drawLinks=()=>{const de=document.documentElement;links.setAttribute('width
   if(TRI){const k=(+li.style.getPropertyValue('--i'))%6;return `<path d="M${x1} ${y1} C${x1} ${(y1+y2)/2} ${x2} ${(y1+y2)/2+30} ${x2} ${y2}" fill="none" stroke="${AC[k]}" stroke-width="2.5" opacity=".75" marker-end="url(#ah${k})"/>`}
   return `<path d="M${x1} ${y1} C${x1} ${(y1+y2)/2} ${x2} ${(y1+y2)/2+30} ${x2} ${y2}" fill="none" stroke="#d6453d" stroke-width="1.5" stroke-opacity=".75" marker-end="url(#ah)"/>`}).join('');
  if(TRI)lk.innerHTML=AC.map((c,k)=>`<marker id="ah${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')+lk.innerHTML};
-const render=e=>{E=e;window.E=e;G=e.G;close();
+const render=e=>{if(e.zf==null)e.zf=1;E=e;window.E=e;G=e.G;close();
  document.title=e.short+'の流れ（理科）';
  nav.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.id===e.id?'page':'false'));
  $('#pill').textContent=e.name;$('#mpt').textContent='マスプリ：'+e.mp;$('#lead').textContent=e.lead+(e.big?'上の大ストーリーで全体をつかみ、':'上のあらすじで全体をつかみ、')+'下で「ストーリー」と「流れ」を見くらべよう。';
@@ -3453,7 +3454,7 @@ const render=e=>{E=e;window.E=e;G=e.G;close();
  if(e.big)m.querySelectorAll('.fl button.w.k').forEach(b=>{const w=b.dataset.w;let t=(e.H&&e.H[w])||(G[w]&&G[w][1])||'';t=t.split(w).join('●●');b.insertAdjacentHTML('afterend',`<button type="button" class="hq" data-h="${esc(t)}" aria-label="ヒント">?</button>`)});
  const i=ERAS.indexOf(e),pv=ERAS[i-1],nx=ERAS[i+1];
  $('#pn').innerHTML=(pv?`<a href="#${pv.id}">◀ ${esc(pv.name)}</a>`:'<span></span>')+(nx?`<a href="#${nx.id}">${esc(nx.name)} ▶</a>`:'<span></span>');
- W=[`${e.short}！`,`今は${e.short}！`,`${e.short}　${e.short}！`,`${e.short}を忘れない！`];wi=0;ch.textContent=W[0];
+ 
  setHide(getHide());
  requestAnimationFrame(drawLinks);setTimeout(drawLinks,400)};
 // events
@@ -3523,17 +3524,8 @@ addEventListener('resize',hclose);
 const getHide=()=>{try{return localStorage.getItem('rika-nagare-blank')!=='0'}catch(x){return true}};
 const setHide=on=>{close();m.classList.toggle('hide',on);btn.setAttribute('aria-pressed',on);btn.textContent=on?'答えを全部見せる':'もう一度空欄にする';m.querySelectorAll('button.w.open').forEach(b=>b.classList.remove('open'));try{localStorage.setItem('rika-nagare-blank',on?'1':'0')}catch(x){}};
 btn.addEventListener('click',()=>setHide(!m.classList.contains('hide')));
-// chase bar
-let W=['！'],wi=0;
-{let c=90,t=90,run=false,tm=0;
- const sy=()=>Math.max(window.scrollY||0,(document.scrollingElement||document.documentElement).scrollTop||0,document.body.scrollTop||0);
- const step=()=>{c+=(t-c)*.08;if(Math.abs(t-c)<.5){c=t;run=false}ch.style.transform=`translateY(${c}px)`;if(run)requestAnimationFrame(step)};
- ch.style.transform=`translateY(${c}px)`;
- const on=()=>{clearTimeout(tm);tm=setTimeout(()=>{t=sy()+90;if(!run){run=true;requestAnimationFrame(step)}},120)};
- addEventListener('scroll',on,{passive:true});document.addEventListener('scroll',on,{passive:true,capture:true});}
-ch.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
-setInterval(()=>{wi=(wi+1)%W.length;ch.classList.add('sw');setTimeout(()=>{ch.textContent=W[wi];ch.classList.remove('sw')},250)},180000);
-const lro=new ResizeObserver(drawLinks);lro.observe(document.body);
+const eqB=()=>{const ls=[...document.querySelectorAll('#beats li')];ls.forEach(l=>l.style.minHeight='');const h=Math.max(0,...ls.map(l=>l.offsetHeight));ls.forEach(l=>l.style.minHeight=h+'px')};
+const lro=new ResizeObserver(()=>{eqB();drawLinks()});lro.observe(document.body);
 document.fonts&&document.fonts.ready.then(drawLinks);
 const route=()=>{const id=location.hash.slice(1);const e=ERAS.find(x=>x.id===id)||ERAS[0];if(e!==E){render(e);scrollTo(0,0)}};
 addEventListener('hashchange',route);route();
@@ -3562,7 +3554,7 @@ const exb=document.createElement('div');exb.className='exb';exb.hidden=true;docu
 const hideEx=()=>{exb.hidden=true};
 const showEx=(it,sec)=>{exb.innerHTML='<b>プラス</b>'+it.t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));exb.hidden=false;
  const fl=sec.querySelector('[aria-label^="流れ"]').getBoundingClientRect(),st=sec.querySelector('.st').getBoundingClientRect(),pr=it.p.getBoundingClientRect();
- const bg=E.zf?' big':'';if(fl.left>st.right-4){exb.className='exb side'+bg;exb.style.width=(fl.width-24)+'px';exb.style.left=(fl.left+scrollX+12)+'px';exb.style.top=(pr.top+scrollY)+'px';exb.style.bottom=''}
+ const bg=' big';if(fl.left>st.right-4){exb.className='exb side'+bg;exb.style.width=(fl.width-24)+'px';exb.style.left=(fl.left+scrollX+12)+'px';exb.style.top=(pr.top+scrollY)+'px';exb.style.bottom=''}
  else{exb.className='exb dock'+bg;exb.style.width='';exb.style.left='';exb.style.top=''}};
 const stop=()=>{if(window.ZF)ZF.hide();if(ss)ss.cancel();if(aud){aud.pause();aud=null}if(raf){cancelAnimationFrame(raf);raf=0}hideEx();lastP=null;if(run){run.btn.classList.remove('on');run.btn.querySelector('i').innerHTML=SPK;ulStop();run.sec.querySelectorAll('.rd,.say,.ul').forEach(x=>x.classList.remove('rd','say','ul'));run=null}};
 const items=(sec,ci)=>{const out=[];const ps=[...sec.querySelectorAll('.st > p, .st > .why')];const ex=(E.ex&&E.ex[ci])||[];
