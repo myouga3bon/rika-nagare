@@ -265,6 +265,30 @@ button.w.say:not(.k) .bs::after,button.w.say .bs.sh::after{left:-3px;right:-3px}
 .sib:hover{transform:translateY(1px);box-shadow:0 1px 0 var(--brown)}
 /* わかりにくい語のたとえ（みやの○×待ち） */
 .st .tt{color:#3f8a5a;font-size:.92em}
+/* 全体マップ（#map、ページ遷移） */
+.nav .wmb{background:#5e4329;color:#fff0dd!important;border-color:#5e4329}
+.nav .wmb[aria-current=page]{background:#d6453d;border-color:#d6453d}
+body.wmode #big,body.wmode .tlw,body.wmode .card.sum,body.wmode .ctl,body.wmode #chs,body.wmode #pn,body.wmode footer,body.wmode .hero .ttl,body.wmode #lead,body.wmode #vcredit,body.wmode #links{display:none!important}
+#wmp{display:flex;flex-direction:column;gap:14px}
+#wmp[hidden]{display:none}
+.wmh h1{font:900 24px var(--display);margin:0 0 4px}
+.wmh p{margin:0 0 8px;font-size:14px;color:var(--muted)}
+.wml{display:flex;flex-wrap:wrap;gap:12px;font:700 13px var(--display)}
+.wml span{display:inline-flex;align-items:center;gap:5px}.wml i{width:26px;height:6px;border-radius:3px;background:var(--lc)}
+.fb{--lc:#e8904a}.fc{--lc:#5aa6e0}.fs{--lc:#5fb37f}.ft{--lc:#a07850}.fk{--lc:#9b7fd6}
+.wmg{background:var(--surface);border:2.5px solid var(--brown);border-radius:18px;box-shadow:0 3px 0 var(--brown);padding:10px 14px 12px}
+.wmg h2{font:900 17px var(--display);margin:0 0 4px}
+.wmr{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:8px;padding:5px 0;border-top:1px dashed #e5d6c2}
+.wmr:first-of-type{border-top:0}
+.wmu{font:800 13px var(--display);color:var(--fg);text-decoration:none;background:#fff;border:2px solid var(--lc);border-radius:999px;padding:2px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wms{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.wms::before{content:"";position:absolute;left:4%;right:4%;top:9px;height:6px;border-radius:3px;background:var(--lc);opacity:.85}
+.wmk{position:relative;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--fg);min-width:0}
+.wmk i{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--lc);box-sizing:border-box;z-index:1}
+.wmk b{font:800 12.5px/1.25 var(--display);text-align:center;margin-top:2px;word-break:keep-all;overflow-wrap:anywhere}
+.wmk small{font-size:10px;color:var(--muted)}
+.wmk:hover b{color:#d6453d}.wmk:hover i{background:var(--lc)}
+@media(max-width:760px){.wmr{grid-template-columns:1fr}.wmk b{font-size:11px}}
 </style>
 </head>
 <body>
@@ -3450,7 +3474,7 @@ const HSP=n=>{const h=(typeof HS!=='undefined'&&HS[n])||{};const D=(typeof HSD!=
 const R=s=>s.replace(/\[\[(.+?)\]\]/g,(m,w)=>btnW(w));
 const RB=s=>s.replace(/\{(.+?)\}/g,(m,w)=>{const g=G[w];return g&&g[0]?`<b><ruby>${esc(w)}<rt>${esc(g[0])}</rt></ruby></b>`:`<b>${esc(w)}</b>`});
 const nav=$('#nav'),pop=$('#pop'),m=$('#chs'),tl=$('#tl'),lk=$('#lk'),links=$('#links');
-nav.innerHTML=ERAS.map(e=>`<a href="#${e.id}" data-id="${e.id}">${esc(e.nav||e.name)}</a>`).join('');
+nav.innerHTML=`<a href="#map" id="wmBtn" class="wmb">全体マップ</a>`+ERAS.map(e=>`<a href="#${e.id}" data-id="${e.id}">${esc(e.nav||e.name)}</a>`).join('');
 let cur=null;
 const close=()=>{pop.hidden=true;if(cur){cur.classList.remove('on');cur.setAttribute('aria-expanded','false')}cur=null};
 const open=b=>{const w=b.dataset.w,g=G[w];close();cur=b;b.classList.add('on');b.setAttribute('aria-expanded','true');
@@ -3460,7 +3484,7 @@ const open=b=>{const w=b.dataset.w,g=G[w];close();cur=b;b.classList.add('on');b.
  let x=r.left+scrollX+r.width/2-pw/2;x=Math.max(scrollX+16,Math.min(x,scrollX+cw-pw-16));
  let y=r.bottom+scrollY+8;if(r.bottom+ph+16>innerHeight&&r.top>ph+90)y=r.top+scrollY-ph-8;
  pop.style.left=x+'px';pop.style.top=y+'px'};place();const i=pop.querySelector('img');if(i)i.onload=place};
-const jump=id=>{const s=document.getElementById(id);if(!s)return;s.scrollIntoView({behavior:rm?'auto':'smooth'});const f=s.querySelector('.fl');f.classList.remove('hl');void f.offsetWidth;f.classList.add('hl')};
+const jump=id=>{const s=document.getElementById(id);if(!s)return;s.scrollIntoView({behavior:rm?'auto':'smooth'});const f=s.querySelector('[aria-label^="流れ"]')||s;f.classList.remove('hl');void f.offsetWidth;f.classList.add('hl')};
 const drawLinks=()=>{const de=document.documentElement;links.setAttribute('width',de.scrollWidth);links.setAttribute('height',de.scrollHeight);
  const bt=$('.beats');if(!bt||bt.scrollWidth>bt.clientWidth+2){lk.innerHTML='';return}
  const TRI=document.body.classList.contains('trial'),AC=['#5fb37f','#d9b52e','#e8904a','#9b7fd6','#5aa6e0','#e07a88'];
@@ -3472,7 +3496,7 @@ const drawLinks=()=>{const de=document.documentElement;links.setAttribute('width
  if(TRI)lk.innerHTML=AC.map((c,k)=>`<marker id="ah${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')+lk.innerHTML};
 const render=e=>{if(e.zf==null)e.zf=1;E=e;window.E=e;G=e.G;close();
  document.title=e.short+'の流れ（理科）';
- nav.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.id===e.id?'page':'false'));
+ nav.querySelectorAll('a[data-id]').forEach(a=>a.setAttribute('aria-current',a.dataset.id===e.id?'page':'false'));
  $('#pill').textContent=e.name;$('#mpt').textContent='マスプリ：'+e.mp;$('#lead').textContent=e.lead+(e.big?'上の大ストーリーで全体をつかみ、':'上のあらすじで全体をつかみ、')+'下で「ストーリー」と「流れ」を見くらべよう。';
  // route map
  tl.className='rt';
@@ -3562,7 +3586,21 @@ btn.addEventListener('click',()=>setHide(!m.classList.contains('hide')));
 const eqB=()=>{const ls=[...document.querySelectorAll('#beats li')];ls.forEach(l=>l.style.minHeight='');const h=Math.max(0,...ls.map(l=>l.offsetHeight));ls.forEach(l=>l.style.minHeight=h+'px')};
 const lro=new ResizeObserver(()=>{eqB();drawLinks()});lro.observe(document.body);
 document.fonts&&document.fonts.ready.then(drawLinks);
-const route=()=>{const id=location.hash.slice(1);const e=ERAS.find(x=>x.id===id)||ERAS[0];if(e!==E){render(e);scrollTo(0,0)}};
+// 全体マップ（ページ遷移：#map）
+const FIELD={u01:'k',u02:'s',u03:'s',u04:'c',u05:'c',u06:'c',u07:'b',u08:'b',u09:'t',u10:'t',u11:'c',u12:'c',u13:'c',u14:'s',u15:'s',u16:'s',u17:'b',u18:'b',u19:'t',u20:'t',u21:'b',u22:'b',u23:'s',u24:'c',u25:'c',u26:'t',u27:'t',u28:'s'};
+const FN={b:'物理（エネルギー）',c:'化学（物質）',s:'生物（生命）',t:'地学（地球）',k:'基本操作'};
+const wm=document.createElement('section');wm.id='wmp';wm.hidden=true;document.querySelector('.wrap').insertBefore(wm,document.querySelector('.hero').nextSibling);
+const drawMap=()=>{const gr=[['中1',1,10],['中2',11,20],['中3',21,28]];
+ wm.innerHTML=`<div class="wmh"><h1>中学理科　全体マップ</h1><p>28単元を、学年ごと・分野の色で1本ずつの線にしました。ことばを押すと、その章へ行けます。小さい数字はマスプリの番号です。</p><div class="wml">${Object.entries(FN).map(([k,v])=>`<span class="f${k}"><i></i>${v}</span>`).join('')}</div></div>`+
+ gr.map(([g,a,b])=>`<div class="wmg"><h2>${g}</h2>`+ERAS.filter(e=>{const n=+e.id.slice(1);return n>=a&&n<=b}).map(e=>`<div class="wmr f${FIELD[e.id]||'k'}"><a class="wmu" href="#${e.id}">${esc(e.nav||e.name)}</a><div class="wms">${e.beats.map(bt=>{const c=e.ch[bt[3]-1]||{};return `<a class="wmk" href="#${e.id}/c${bt[3]}"><i></i><b>${esc(bt[0])}</b><small>${esc((c.mp||'').replace(/「.*$/,''))}</small></a>`}).join('')}</div></div>`).join('')+'</div>').join('')};
+const route=()=>{const h=decodeURIComponent(location.hash.slice(1));const isMap=h==='map';
+ document.body.classList.toggle('wmode',isMap);wm.hidden=!isMap;const mb=document.getElementById('wmBtn');if(mb)mb.setAttribute('aria-current',isMap?'page':'false');
+ if(isMap){document.body.dataset.was='map';if(!wm.innerHTML)drawMap();nav.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current','false'));lk.innerHTML='';scrollTo(0,0);return}
+ const [id,to]=h.split('/');const e=ERAS.find(x=>x.id===id)||ERAS[0];
+ const was=document.body.dataset.was==='map';document.body.dataset.was='';
+ if(e!==E){render(e);if(!to)scrollTo(0,0)}else if(was&&!to)scrollTo(0,0);
+ setTimeout(drawLinks,60);if(to)setTimeout(()=>jump(to),120)};
+
 addEventListener('hashchange',route);route();
 }
 
