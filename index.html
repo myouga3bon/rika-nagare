@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#7fbfe9">
-<meta name="claude:search" content="中学理科を単元ごとに、上のあらすじ、左のストーリー、右の流れ図で理解する学習サイト。赤字の語句は空欄になっていて押すと答えが出る。緑の線のことばをタッチすると読みと意味が出る。クリーム地にパステルの枠。">
+<meta name="claude:search" content="中学理科を単元ごとに、上のあらすじ、左のストリーム、右の流れ図で理解する学習サイト。赤字の語句は空欄になっていて押すと答えが出る。緑の線のことばをタッチすると読みと意味が出る。クリーム地にパステルの枠。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -294,8 +294,11 @@ body.wmode #big,body.wmode .tlw,body.wmode .card.sum,body.wmode .ctl,body.wmode 
 .wmk:hover b{color:#d6453d}.wmk:hover i{background:var(--lc)}
 @media(max-width:760px){.wmr{grid-template-columns:1fr}.wmk b{font-size:11px}}
 
-/* ストーリーの間の区切り線（歴史と同じ） */
+/* ストリームの間の区切り線（歴史と同じ） */
 .chs>.ch+.ch{border-top:2px solid var(--line);padding-top:22px}
+
+/* 図のサムネは70%（みや指定）。はみ出す章は engine の fitFigs でさらに小さく */
+.st .figs figure{flex:0 1 126px;max-width:224px}
 .fh .qzs{margin-left:8px;font:700 13px "Zen Maru Gothic",sans-serif;color:#fff;background:#ff6a2b;border:2px solid #5e4329;border-radius:999px;padding:2px 12px;cursor:pointer;vertical-align:middle;box-shadow:0 2px 0 #5e4329}
 .fh .qzs:active{transform:translateY(2px);box-shadow:none}
 .fl.qzbox{box-shadow:0 0 0 3px #ff6a2b,0 3px 0 #5e4329}
@@ -330,7 +333,7 @@ button.w.k.qzok{outline:3px solid #2ec46b!important;outline-offset:2px;border-ra
    <li>空欄を押すと、答え（ふりがな付き）が出ます。<br>もう一度押すと、意味が出ます。</li>
    <li>流れの空欄の右の<span class="q">?</span>を押すと、ヒントが出ます。</li>
    <li>流れの右下の「こたえ」で、その章の答えが全部出ます。<br>「消す」で空欄にもどります。</li>
-   <li>ストーリーの右の緑のスピーカーで、読み上げが始まります。右上のスピーカーで速さを変えられます。</li>
+   <li>ストリームの右の緑のスピーカーで、読み上げが始まります。右上のスピーカーで速さを変えられます。</li>
    <li>図を押すと、大きく見られます。</li>
    <li>「答えを全部見せる」で、全部の答えが出ます。</li>
   </ul>
@@ -349,11 +352,11 @@ button.w.k.qzok{outline:3px solid #2ec46b!important;outline-offset:2px;border-ra
   <ol class="beats" id="beats"></ol>
  </section>
  <div class="ctl">
-  <div class="in"><span class="l">ストーリー</span><span class="r"><span class="rl">流れ</span><button class="tg" id="hideBtn" aria-pressed="true">答えを全部見せる</button></span></div>
+  <div class="in"><span class="l">ストリーム</span><span class="r"><span class="rl">流れ</span><button class="tg" id="hideBtn" aria-pressed="true">答えを全部見せる</button></span></div>
  </div>
  <main class="chs" id="chs"></main>
  <nav class="pn" id="pn" aria-label="前後の単元"></nav>
- <footer>緑の線のことばをタッチすると、読みと意味が出ます。水色の空欄はマスプリの語句で、章ごとに番号が付いています。空欄を押すと答え（ふりがな付き）が出て、もう一度押すと意味が出ます。各ストーリーの「見る」でその章の答えが全部出て、「クリア」で空欄にもどります。「答えを全部見せる」で全部の答えが出ます。</footer>
+ <footer>緑の線のことばをタッチすると、読みと意味が出ます。水色の空欄はマスプリの語句で、章ごとに番号が付いています。空欄を押すと答え（ふりがな付き）が出て、もう一度押すと意味が出ます。各ストリームの「見る」でその章の答えが全部出て、「クリア」で空欄にもどります。「答えを全部見せる」で全部の答えが出ます。</footer>
 </div>
 <svg id="links" aria-hidden="true" style="position:absolute;left:0;top:0;pointer-events:none;z-index:4;overflow:visible"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d6453d"/></marker></defs><g id="lk"></g></svg>
 <div class="pop" id="pop" role="dialog" aria-label="ことばの意味" hidden></div>
@@ -3532,16 +3535,16 @@ const drawLinks=()=>{const de=document.documentElement;links.setAttribute('width
 const render=e=>{if(e.zf==null)e.zf=1;E=e;window.E=e;G=e.G;close();
  document.title=e.short+'｜理科ストリーム';
  nav.querySelectorAll('a[data-id]').forEach(a=>a.setAttribute('aria-current',a.dataset.id===e.id?'page':'false'));
- $('#pill').textContent=e.name;$('#mpt').textContent='マスプリ：'+e.mp;$('#lead').textContent=e.lead+(e.big?'上の大ストーリーで全体をつかみ、':'上のあらすじで全体をつかみ、')+'下で「ストーリー」と「流れ」を見くらべよう。';
+ $('#pill').textContent=e.name;$('#mpt').textContent='マスプリ：'+e.mp;$('#lead').textContent=e.lead+(e.big?'上の大ストリームで全体をつかみ、':'上のあらすじで全体をつかみ、')+'下で「ストリーム」と「流れ」を見くらべよう。';
  // route map
  tl.className='rt';
- tl.innerHTML='<div class="line"></div>'+e.beats.map((b,i)=>`<button type="button" class="ev" style="--c:var(--${COLS[i%6]})" data-y="${esc(b[4])}" data-to="c${b[3]}" aria-label="${esc(b[0])}　ストーリー${b[3]}へ"><span class="pic" style="background-image:url(svg/${esc(e.sv[i])}.svg)"><span class="n">${i+1}</span></span><span class="k">${esc(b[0])}</span><small class="dot">${esc(b[1])}</small></button>`).join('');
+ tl.innerHTML='<div class="line"></div>'+e.beats.map((b,i)=>`<button type="button" class="ev" style="--c:var(--${COLS[i%6]})" data-y="${esc(b[4])}" data-to="c${b[3]}" aria-label="${esc(b[0])}　ストリーム${b[3]}へ"><span class="pic" style="background-image:url(svg/${esc(e.sv[i])}.svg)"><span class="n">${i+1}</span></span><span class="k">${esc(b[0])}</span><small class="dot">${esc(b[1])}</small></button>`).join('');
  document.body.classList.toggle('trial',!!e.big);$('#big').hidden=!e.big;$('.card.sum').classList.toggle('bm',!!e.big);$('#sum-h').hidden=!!e.big;
- $('#catch').textContent=e.big?'':e.catch;if(e.big)$('#big-h').innerHTML=`大ストーリー<span class="cq">『${esc(e.catch)}』</span>`;
- $('#beats').innerHTML=e.beats.map((b,i)=>`<li style="--i:${i};--c:var(--${COLS[i%6]})" data-to="c${b[3]}" tabindex="0" role="link" aria-label="ストーリー${b[3]}へ"${b[4]!=null?` data-y="${esc(b[4])}"`:''}><span class="n">${i+1}</span>${b[0]?`<span class=yy>${esc(b[0])}</span>`:''}<strong>${esc(b[1])}</strong><span class="tx">${RB(b[2])}</span></li>`).join('');
+ $('#catch').textContent=e.big?'':e.catch;if(e.big)$('#big-h').innerHTML=`大ストリーム<span class="cq">『${esc(e.catch)}』</span>`;
+ $('#beats').innerHTML=e.beats.map((b,i)=>`<li style="--i:${i};--c:var(--${COLS[i%6]})" data-to="c${b[3]}" tabindex="0" role="link" aria-label="ストリーム${b[3]}へ"${b[4]!=null?` data-y="${esc(b[4])}"`:''}><span class="n">${i+1}</span>${b[0]?`<span class=yy>${esc(b[0])}</span>`:''}<strong>${esc(b[1])}</strong><span class="tx">${RB(b[2])}</span></li>`).join('');
  const flow=f=>'<ol>'+f.map((x,i)=>typeof x==='string'?`<div class="ar" aria-hidden="true">${esc(x)}</div>`:`<li class="${i===f.length-1&&f===e.ch[e.ch.length-1].fl?'end':''}">${x[0]?`<span class="y">${esc(x[0])}</span>`:''}${R(x[1])}</li>`).join('')+'</ol>';
  m.innerHTML=e.ch.map((c,i)=>`<section class="ch" id="c${i+1}" style="--c:var(--${COLS[i%6]})">
- <div class="st"><div class="tags">${e.voice?`<button type="button" class="no play" aria-label="ストーリー ${i+1}を読み上げる"><span>ストーリー ${i+1}</span><i>${SPK}</i></button>`:`<span class="no">ストーリー ${i+1}</span>`}<span class="mp">マスプリ ${esc(c.mp||e.mpTag)}</span></div><h3>${esc(c.t)}<small>${esc(c.y||'')}</small></h3>${R(c.st)}${c.fig?`<div class="figs">${c.fig.map(f=>`<figure><button type="button" class="zm" data-src="img/${esc(f[0])}.jpg" data-cap="${esc(f[1])}"><span class="fw"><img src="img/${esc(f[0])}.jpg" alt="${esc(f[1])}" loading="lazy">${HSP(f[0])}</span></button><figcaption>${esc(f[1])}</figcaption></figure>`).join('')}</div>`:''}<div class="cb"><button type="button" class="sb" data-a="show">見る</button><button type="button" class="sb" data-a="clear">クリア</button></div></div>
+ <div class="st"><div class="tags">${e.voice?`<button type="button" class="no play" aria-label="ストリーム ${i+1}を読み上げる"><span>ストリーム ${i+1}</span><i>${SPK}</i></button>`:`<span class="no">ストリーム ${i+1}</span>`}<span class="mp">マスプリ ${esc(c.mp||e.mpTag)}</span></div><h3>${esc(c.t)}<small>${esc(c.y||'')}</small></h3>${R(c.st)}${c.fig?`<div class="figs">${c.fig.map(f=>`<figure><button type="button" class="zm" data-src="img/${esc(f[0])}.jpg" data-cap="${esc(f[1])}"><span class="fw"><img src="img/${esc(f[0])}.jpg" alt="${esc(f[1])}" loading="lazy">${HSP(f[0])}</span></button><figcaption>${esc(f[1])}</figcaption></figure>`).join('')}</div>`:''}<div class="cb"><button type="button" class="sb" data-a="show">見る</button><button type="button" class="sb" data-a="clear">クリア</button></div></div>
  <div class="fl" aria-label="流れ ${i+1}"><p class="fh">流れ ${i+1}</p>${flow(c.fl)}${e.ch[i+1]?`<div class="next">つぎへ ▶ <b>${esc(e.ch[i+1].t)}</b></div>`:''}${e.big?'<div class="cb fcb"><button type="button" class="sb" data-a="clear">消す</button><button type="button" class="sb" data-a="show">こたえ</button></div>':''}</div>
 </section>`).join('');
  m.querySelectorAll('.ch').forEach(c=>c.querySelectorAll('button.w.k').forEach((b,i)=>{b.querySelector('.bs').dataset.n=i+1;b.setAttribute('aria-label','空欄'+(i+1))}));
@@ -3622,7 +3625,7 @@ const setHide=on=>{close();m.classList.toggle('hide',on);btn.setAttribute('aria-
 btn.addEventListener('click',()=>setHide(!m.classList.contains('hide')));
 const eqB=()=>{const ls=[...document.querySelectorAll('#beats li')];ls.forEach(l=>l.style.minHeight='');const h=Math.max(0,...ls.map(l=>l.offsetHeight));ls.forEach(l=>l.style.minHeight=h+'px')};
 const lro=new ResizeObserver(()=>{eqB();drawLinks()});lro.observe(document.body);
-// 図がストーリー列からはみ出して、右の流れボックスより下にのびるときは、図を小さくしておさめる（みや指定）
+// 図がストリーム列からはみ出して、右の流れボックスより下にのびるときは、図を小さくしておさめる（みや指定）
 const FITPAD=24,FITMIN=60;let fitT=0;
 const fitFigs=()=>{document.querySelectorAll('#chs .ch').forEach(ch=>{const st=ch.querySelector('.st'),fl=ch.querySelector('[aria-label^="流れ"]');if(!st||!fl)return;
   const fs=[...st.querySelectorAll('.figs figure')];fs.forEach(f=>{f.style.flex='';f.style.maxWidth='';f.style.width='';const im=f.querySelector('img');if(im){im.style.height='';im.style.width=''}});if(!fs.length)return;
@@ -3775,12 +3778,12 @@ function reveal(){if(!st||st.ph!=='q')return;const me=run,{c,i}=st;const w=QZ.Q[
   st.i++;if(st.i<QZ.Q[c].length)ask();else end()},2000)};if(cm){const d=document.createElement('div');d.className='qzk';d.textContent=cm;M.appendChild(d);place();play('k'+c+'_'+i,cm,go)}else go()})}
 function end(){const me=run,{c}=st;st.ph='end';clean();const last=c===QZ.Q.length-1;
  T.textContent='流れクイズ '+(c+1)+'　おしまい';
- M.textContent=QZ.CH[c]+'のストーリーは、これでおしまい。'+(last?'':'つぎにすすんでね。');
+ M.textContent=QZ.CH[c]+'のストリームは、これでおしまい。'+(last?'':'つぎにすすんでね。');
  B.innerHTML=last?'':'<button type="button" class="qza">つぎの流れクイズ ▶</button>';
  if(!last)B.firstChild.onclick=()=>start(c+1);
  place();play('e'+c,M.textContent,()=>{if(run!==me||!last)return;
   const bg=$('#big');if(bg){bg.classList.add('qzbig');bg.scrollIntoView({behavior:'smooth',block:'center'})}
-  st.ph='big';T.textContent='さいごに、大ストーリー';place();M.textContent='『'+QZ.CATCH+'』';
+  st.ph='big';T.textContent='さいごに、大ストリーム';place();M.textContent='『'+QZ.CATCH+'』';
   play('big','',()=>{if(run!==me)return;T.textContent='流れクイズ ぜんぶおわり';M.innerHTML='<b class="qzw">よくがんばったね！おつかれさま！</b>';
    play('fin','よくがんばったね！おつかれさま！',()=>{bg&&setTimeout(()=>bg.classList.remove('qzbig'),3000)})})})}
 function inject(){if(!cur())return;document.querySelectorAll('.fl[aria-label^="流れ"]').forEach(f=>{if(f.querySelector('.qzs'))return;
