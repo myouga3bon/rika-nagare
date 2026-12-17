@@ -3814,7 +3814,7 @@ function play(k,txt,cb){const me=run;if(aud){MPA.stop()}
  const fb=()=>{if(run!==me||aud!==a)return;if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(txt||'');u.lang='ja-JP';u.rate=rate();u.onend=done;speechSynthesis.speak(u)}else setTimeout(done,1500)};
  MPA.play('audio/quiz/'+UID+'/'+k+'.mp3',rate(),done,fb).catch(fb)}
 function clean(){document.querySelectorAll('.qzon').forEach(x=>x.classList.remove('qzon'));document.querySelectorAll('.qzbox').forEach(x=>x.classList.remove('qzbox'))}
-function stop(){run++;window.FXSTOP&&FXSTOP();clearTimeout(tm);if(aud){MPA.stop();aud=null}try{speechSynthesis.cancel()}catch(e){}st=null;window.QZACTIVE=false;card.hidden=true;clean();document.querySelectorAll('.qzs').forEach(b=>b.textContent='▶ スタート')}
+function stop(){run++;document.querySelectorAll('.qzbig').forEach(x=>x.classList.remove('qzbig'));window.FXSTOP&&FXSTOP();clearTimeout(tm);if(aud){MPA.stop();aud=null}try{speechSynthesis.cancel()}catch(e){}st=null;window.QZACTIVE=false;card.hidden=true;clean();document.querySelectorAll('.qzs').forEach(b=>b.textContent='▶ スタート')}
 card.querySelector('.qzx').onclick=stop;card.addEventListener('click',e=>{if(e.target.closest('.qzx,.qza'))return;if(st&&st.ph==='q')reveal()});
 function place(){if(card.hidden||!st)return;const f=flBox(st.c);if(!f)return;const r=f.getBoundingClientRect(),sr=f.closest('.ch').getBoundingClientRect(),av=r.left-sr.left-4;
  if(st.ph==='big'||innerWidth<760||av<300){card.classList.remove('side');card.style.left=card.style.top=card.style.width='';return}
@@ -3827,7 +3827,7 @@ function target(c,i){const w=QZ.Q[c][i][0],f=flBox(c);return f&&[...f.querySelec
 function start(c){stop();cur();const me=run;st={c,i:0,ph:'start'};window.QZACTIVE=true;const f=flBox(c);
  f.classList.add('qzbox');f.querySelectorAll('button.w.k').forEach(b=>b.classList.remove('open'));
  f.querySelector('.qzs').textContent='▶ はじめから';
- card.hidden=false;T.textContent='流れクイズ '+(c+1)+'　'+QZ.CH[c];const sk=c===0?'start':'start2',stx=c===0?'流れクイズ、はじめるよ！答えをノートに書いてね。':'流れクイズ、はじめるよ！';M.textContent=stx;B.innerHTML='';
+ card.hidden=false;T.textContent='流れクイズ '+(c+1);const sk=c===0?'start':'start2',stx=c===0?'流れクイズ、はじめるよ！答えをノートに書いてね。':'流れクイズ、はじめるよ！';M.textContent=stx;B.innerHTML='';
  f.scrollIntoView({behavior:'smooth',block:'center'});
  place();play(sk,stx,()=>{if(run===me)ask()})}
 function ask(){const me=run,{c,i}=st;const q=QZ.Q[c][i];st.ph='q';clean();flBox(c).classList.add('qzbox');
@@ -3842,14 +3842,14 @@ function reveal(){if(!st||st.ph!=='q')return;const me=run,{c,i}=st;const w=QZ.Q[
   st.i++;if(st.i<QZ.Q[c].length)ask();else end()},2000)};if(cm){const d=document.createElement('div');d.className='qzk';d.textContent=cm;M.appendChild(d);place();play('k'+c+'_'+i,cm,go)}else go()})}
 function end(){const me=run,{c}=st;st.ph='end';clean();const last=c===QZ.Q.length-1;MPSDONE('rika',UID,c,QZ.Q.length);
  T.textContent='流れクイズ '+(c+1)+'　おしまい';
- M.textContent=QZ.CH[c]+'のストリームは、これでおしまい。'+(last?'':'つぎにすすんでね。');
- B.innerHTML=last?'':'<button type="button" class="qza">つぎの流れクイズ ▶</button>';
- if(!last)B.firstChild.onclick=()=>start(c+1);
- place();play('e'+c,M.textContent,()=>{if(run!==me||!last)return;
+ M.textContent='流れクイズ、これでおしまい！';
+ B.innerHTML='';
+ const bye=()=>{tm=setTimeout(()=>{if(run===me)stop()},3000)};// おしまいのセリフのあと3秒で消す（みや指定、全サイト）
+ place();play('eend',M.textContent,()=>{if(run!==me)return;if(!last){bye();return}
   const bg=$('#big');if(bg){bg.classList.add('qzbig');bg.scrollIntoView({behavior:'smooth',block:'center'})}
   st.ph='big';T.textContent='さいごに、大ストリーム';place();M.textContent='『'+QZ.CATCH+'』';
   play('big','',()=>{if(run!==me)return;T.textContent='流れクイズ ぜんぶおわり';M.innerHTML='<b class="qzw">よくがんばったね！おつかれさま！</b>';
-   play('fin','よくがんばったね！おつかれさま！',()=>{bg&&setTimeout(()=>bg.classList.remove('qzbig'),3000)})})})}
+   play('fin','よくがんばったね！おつかれさま！',()=>{bg&&setTimeout(()=>bg.classList.remove('qzbig'),3000);bye()})})})}
 function inject(){if(!cur())return;document.querySelectorAll('.fl[aria-label^="流れ"]').forEach(f=>{if(f.querySelector('.qzs'))return;
  const c=+f.closest('.ch').id.slice(1)-1;if(!QZ.Q[c])return;const h=f.querySelector('.fh');
  h.innerHTML='流れクイズ '+(c+1)+' <button type="button" class="qzs">▶ スタート</button>';
