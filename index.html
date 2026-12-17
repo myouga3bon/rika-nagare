@@ -3532,7 +3532,7 @@ const drawLinks=()=>{const de=document.documentElement;links.setAttribute('width
   if(TRI){const k=(+li.style.getPropertyValue('--i'))%6;return `<path d="M${x1} ${y1} C${x1} ${(y1+y2)/2} ${x2} ${(y1+y2)/2+30} ${x2} ${y2}" fill="none" stroke="${AC[k]}" stroke-width="2.5" opacity=".75" marker-end="url(#ah${k})"/>`}
   return `<path d="M${x1} ${y1} C${x1} ${(y1+y2)/2} ${x2} ${(y1+y2)/2+30} ${x2} ${y2}" fill="none" stroke="#d6453d" stroke-width="1.5" stroke-opacity=".75" marker-end="url(#ah)"/>`}).join('');
  if(TRI)lk.innerHTML=AC.map((c,k)=>`<marker id="ah${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')+lk.innerHTML};
-const render=e=>{if(e.zf==null)e.zf=1;E=e;window.E=e;G=e.G;close();
+const render=e=>{if(e.zf==null)e.zf=1;E=e;window.E=e;G=e.G;close();{const n=+e.id.slice(1),g=n<=10?1:n<=20?2:3,l=document.querySelector('link[rel=icon]');if(l)l.href='icon-rika'+g+'.png'}// タブのアイコンを中1〜中3で切りかえ
  document.title=e.short+'｜理科ストリーム';
  nav.querySelectorAll('a[data-id]').forEach(a=>a.setAttribute('aria-current',a.dataset.id===e.id?'page':'false'));
  $('#pill').textContent=e.name;$('#mpt').textContent='マスプリ：'+e.mp;$('#lead').textContent=e.lead+(e.big?'上の大ストリームで全体をつかみ、':'上のあらすじで全体をつかみ、')+'下で「ストリーム」と「流れ」を見くらべよう。';
