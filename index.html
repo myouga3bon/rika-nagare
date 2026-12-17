@@ -301,11 +301,22 @@ body.wmode #big,body.wmode .tlw,body.wmode .card.sum,body.wmode .ctl,body.wmode 
 .st .figs figure{flex:0 1 126px;max-width:224px}
 
 /* 2026-12-18 みや：ほかの教科・単元へのボタンはなし、トップへのボタンだけ（上と一番左下） */
-.nav,.pn,.sib{display:none!important}
+.nav,.sib{display:none!important}
 .topb{display:inline-block;font:800 13px var(--display);text-decoration:none;color:var(--fg);background:#fff;border:2px solid var(--brown);border-radius:999px;padding:2px 12px;box-shadow:0 2px 0 var(--brown)}
 .topb::before{content:"◀ "}
 .topb:hover{transform:translateY(1px);box-shadow:0 1px 0 var(--brown)}
 .topf{display:flex;justify-content:flex-start;margin:18px 0 6px}
+
+/* はみ出す章：図の名前をかくす／文の右にならべる（engine fitFigs） */
+.st .figs.nocap figcaption{display:none}
+.st .figs.flt{float:right;margin:2px 0 6px 12px;align-content:flex-start}
+.st .figs.flt figure{max-width:none}
+.st::after{content:"";display:block;clear:both}
+/* 2026-12-18 みや：最下部に 前の単元｜トップへ｜次の単元（公民と同じ形） */
+.pn{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:22px 0 8px}
+.pn .pv{justify-self:start}.pn .nx{justify-self:end}.pn .topb{justify-self:center}
+.pn .topb::before{content:none}
+@media(max-width:600px){.pn{gap:5px}.pn a.pv,.pn a.nx{font-size:13px;padding:6px 10px}.pn .topb{font-size:12px;padding:4px 8px}}
 .fh .qzs{margin-left:8px;font:700 13px "Zen Maru Gothic",sans-serif;color:#fff;background:#ff6a2b;border:2px solid #5e4329;border-radius:999px;padding:2px 12px;cursor:pointer;vertical-align:middle;box-shadow:0 2px 0 #5e4329}
 .fh .qzs:active{transform:translateY(2px);box-shadow:none}
 .fl.qzbox{box-shadow:0 0 0 3px #ff6a2b,0 3px 0 #5e4329}
@@ -342,7 +353,7 @@ button.w.k.qzok{outline:3px solid #2ec46b!important;outline-offset:2px;border-ra
    <li>流れの右下の「こたえ」で、その章の答えが全部出ます。<br>「消す」で空欄にもどります。</li>
    <li>ストリームの右の緑のスピーカーで、読み上げが始まります。右上のスピーカーで速さを変えられます。</li>
    <li>図を押すと、大きく見られます。</li>
-   <li>「理科ストリームトップへ」で、マスプリストリームの目次にもどります。ほかの単元へは目次から行きます。</li>
+   <li>いちばん下のボタンで、前後の単元や「理科ストリームトップへ」（マスプリストリームの目次）に行けます。</li>
    <li>「答えを全部見せる」で、全部の答えが出ます。</li>
   </ul>
  </div>
@@ -364,7 +375,6 @@ button.w.k.qzok{outline:3px solid #2ec46b!important;outline-offset:2px;border-ra
  </div>
  <main class="chs" id="chs"></main>
  <nav class="pn" id="pn" aria-label="前後の単元"></nav>
- <div class="topf"><a class="topb" href="https://myouga3bon.github.io/masupuri-stream/#rika">理科ストリームトップへ</a></div>
  <footer>緑の線のことばをタッチすると、読みと意味が出ます。水色の空欄はマスプリの語句で、章ごとに番号が付いています。空欄を押すと答え（ふりがな付き）が出て、もう一度押すと意味が出ます。各ストリームの「見る」でその章の答えが全部出て、「クリア」で空欄にもどります。「答えを全部見せる」で全部の答えが出ます。</footer>
 </div>
 <svg id="links" aria-hidden="true" style="position:absolute;left:0;top:0;pointer-events:none;z-index:4;overflow:visible"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d6453d"/></marker></defs><g id="lk"></g></svg>
@@ -3559,7 +3569,7 @@ const render=e=>{if(e.zf==null)e.zf=1;E=e;window.E=e;G=e.G;close();{const n=+e.i
  m.querySelectorAll('.ch').forEach(c=>c.querySelectorAll('button.w.k').forEach((b,i)=>{b.querySelector('.bs').dataset.n=i+1;b.setAttribute('aria-label','空欄'+(i+1))}));
  if(e.big)m.querySelectorAll('.fl button.w.k').forEach(b=>{const w=b.dataset.w;let t=(e.H&&e.H[w])||(G[w]&&G[w][1])||'';t=t.split(w).join('●●');b.insertAdjacentHTML('afterend',`<button type="button" class="hq" data-h="${esc(t)}" aria-label="ヒント">?</button>`)});
  const i=ERAS.indexOf(e),pv=ERAS[i-1],nx=ERAS[i+1];
- $('#pn').innerHTML=(pv?`<a href="#${pv.id}">◀ ${esc(pv.name)}</a>`:'<span></span>')+(nx?`<a href="#${nx.id}">${esc(nx.name)} ▶</a>`:'<span></span>');
+ $('#pn').innerHTML=(pv?`<a class="pv" href="#${pv.id}">◀ ${esc(pv.name)}</a>`:'<span></span>')+'<a class="topb" href="https://myouga3bon.github.io/masupuri-stream/#rika">理科ストリームトップへ</a>'+(nx?`<a class="nx" href="#${nx.id}">${esc(nx.name)} ▶</a>`:'<span></span>');
  
  setHide(getHide());
  requestAnimationFrame(drawLinks);setTimeout(drawLinks,400)};
@@ -3637,16 +3647,23 @@ const lro=new ResizeObserver(()=>{eqB();drawLinks()});lro.observe(document.body)
 // 図がストリーム列からはみ出して、右の流れボックスより下にのびるときは、図を小さくしておさめる（みや指定）
 const FITPAD=24,FITMIN=60;let fitT=0;
 const fitFigs=()=>{document.querySelectorAll('#chs .ch').forEach(ch=>{const st=ch.querySelector('.st'),fl=ch.querySelector('[aria-label^="流れ"]');if(!st||!fl)return;
-  const fs=[...st.querySelectorAll('.figs figure')];fs.forEach(f=>{f.style.flex='';f.style.maxWidth='';f.style.width='';const im=f.querySelector('img');if(im){im.style.height='';im.style.width=''}});if(!fs.length)return;
+  const fg=st.querySelector('.figs');if(!fg)return;if(fg._nx===undefined)fg._nx=fg.nextSibling;
+  if(fg.classList.contains('flt')){fg.classList.remove('flt');fg.style.width='';st.insertBefore(fg,fg._nx)}fg.classList.remove('nocap');
+  const fs=[...fg.querySelectorAll('figure')];fs.forEach(f=>{f.style.flex='';f.style.maxWidth='';f.style.width='';const im=f.querySelector('img');if(im){im.style.height='';im.style.width=''}});if(!fs.length)return;
   const fr=fl.getBoundingClientRect(),sr=st.getBoundingClientRect();if(fr.left<sr.right-4)return;// せまい画面（たてならび）は何もしない
   const over=()=>st.getBoundingClientRect().bottom-fl.getBoundingClientRect().bottom;if(over()<=FITPAD)return;
-  const cw=st.querySelector('.figs').clientWidth;
   const R=fs.map(f=>{const im=f.querySelector('img');return im&&im.naturalWidth?im.naturalWidth/im.naturalHeight:1.33});
-  const ap=H=>{let row=[],sum=0;const put=()=>{if(!row.length)return;const h=Math.min(H,(cw-2-10*(row.length-1))/sum);row.forEach(i=>{const f=fs[i];f.style.flex='0 0 auto';f.style.maxWidth='none';f.style.width=Math.floor(h*R[i])+'px'});row=[];sum=0};
+  const ap=(H,cw)=>{let row=[],sum=0;const put=()=>{if(!row.length)return;const h=Math.min(H,(cw-2-10*(row.length-1))/sum);row.forEach(i=>{const f=fs[i];f.style.flex='0 0 auto';f.style.maxWidth='none';f.style.width=Math.floor(h*R[i])+'px'});row=[];sum=0};
     fs.forEach((f,i)=>{if(row.length&&(sum+R[i])*H+10*row.length>cw)put();row.push(i);sum+=R[i]});put()};// 1行ずつ横はばいっぱいにならべる
-  let lo=FITMIN,hi=Math.max(FITMIN,...fs.map(f=>{const im=f.querySelector('img');return im?im.getBoundingClientRect().height:0}));
-  let best=null,bo=1e9;for(let H=Math.floor(hi);H>=FITMIN;H-=8){ap(H);const o=over();if(o<=FITPAD){best=H;break}if(o<bo-2){bo=o;best=H}}
-  if(best==null){fs.forEach(f=>{f.style.flex='';f.style.maxWidth='';f.style.width=''});return}ap(best)})};
+  const hi=Math.max(FITMIN,...fs.map(f=>{const im=f.querySelector('img');return im?im.getBoundingClientRect().height:0}));
+  let best=null;const tryAll=(cws,Hmin)=>{for(const cw of cws)for(let H=Math.floor(hi);H>=Hmin;H-=8){if(cw.set)cw.set();ap(H,cw.w);const o=over();if(!best||o<best.o-2)best={o,H,cw};if(o<=FITPAD)return true}return false};
+  const cw0=fg.clientWidth;
+  if(tryAll([{w:cw0}],FITMIN))return;// 1 キャプションつきで縮める
+  fg.classList.add('nocap');if(tryAll([{w:cw0}],FITMIN))return;// 2 図の名前をかくす
+  const ps=[...st.querySelectorAll(':scope>p')];const p0=ps[0];// 3 文の右にならべる
+  if(p0){const tw=st.clientWidth;fg.classList.add('flt');st.insertBefore(fg,p0);
+    const ws=[.34,.4,.46].map(r=>({w:Math.floor(tw*r)-14,set(){fg.style.width=Math.floor(tw*r)+'px'}}));if(tryAll(ws,48))return}
+  const b=best;if(b.cw.set){fg.classList.add('flt');b.cw.set()}else if(fg.classList.contains('flt')){fg.classList.remove('flt');fg.style.width='';st.insertBefore(fg,fg._nx)}ap(b.H,b.cw.w)})};
 const fitLater=()=>{clearTimeout(fitT);fitT=setTimeout(fitFigs,150)};window.FITFIGS=fitLater;
 addEventListener('resize',fitLater);document.addEventListener('load',ev=>{if(ev.target.tagName==='IMG'&&ev.target.closest('.st .figs'))fitLater()},true);
 new MutationObserver(fitLater).observe(document.getElementById('chs'),{childList:true});
