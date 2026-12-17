@@ -289,6 +289,9 @@ body.wmode #big,body.wmode .tlw,body.wmode .card.sum,body.wmode .ctl,body.wmode 
 .wmk small{font-size:10px;color:var(--muted)}
 .wmk:hover b{color:#d6453d}.wmk:hover i{background:var(--lc)}
 @media(max-width:760px){.wmr{grid-template-columns:1fr}.wmk b{font-size:11px}}
+
+/* ストーリーの間の区切り線（歴史と同じ） */
+.chs>.ch+.ch{border-top:2px solid var(--line);padding-top:22px}
 .fh .qzs{margin-left:8px;font:700 13px "Zen Maru Gothic",sans-serif;color:#fff;background:#ff6a2b;border:2px solid #5e4329;border-radius:999px;padding:2px 12px;cursor:pointer;vertical-align:middle;box-shadow:0 2px 0 #5e4329}
 .fh .qzs:active{transform:translateY(2px);box-shadow:none}
 .fl.qzbox{box-shadow:0 0 0 3px #ff6a2b,0 3px 0 #5e4329}
@@ -306,6 +309,8 @@ button.w.k.qzok{outline:3px solid #2ec46b!important;outline-offset:2px;border-ra
 #big.qzbig{box-shadow:0 0 0 4px #ff6a2b,0 3px 0 #5e4329;transition:box-shadow .3s}
 .qzc.side{bottom:auto;transform:none;transition:top .25s ease}
 .qzk{font-size:15px;font-weight:400;margin-top:4px;color:#5e4329;line-height:1.5}
+
+.fh .qzs{background:var(--green);color:var(--fg)}
 </style>
 </head>
 <body>
