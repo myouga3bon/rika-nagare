@@ -245,19 +245,19 @@ button.w.say:not(.k) .bs::after,button.w.say .bs.sh::after{left:-3px;right:-3px}
 .zf.dock{left:4vw;width:92vw;bottom:10px;top:auto;max-height:48vh}
 .zf.dock img{max-height:38vh;width:auto;max-width:100%;margin:0 auto}
 .zf.dock .fw{width:fit-content;margin:0 auto}
-/* 同じ図で2つめ以降の語は色を変える（赤→青→緑→紫→橙） */
-.zf .hs.fl.c1{box-shadow:0 0 0 3px #1f6fd1,0 0 12px 4px rgba(31,111,209,.5);background:rgba(120,180,255,.3);animation:hspb .6s ease-in-out infinite alternate}
-.zf .hs.fl.c2{box-shadow:0 0 0 3px #1f9d55,0 0 12px 4px rgba(31,157,85,.5);background:rgba(140,230,170,.3);animation:hspg .6s ease-in-out infinite alternate}
-.zf .hs.fl.c3{box-shadow:0 0 0 3px #8e44c9,0 0 12px 4px rgba(142,68,201,.5);background:rgba(210,170,255,.3);animation:hspv .6s ease-in-out infinite alternate}
-.zf .hs.fl.c4{box-shadow:0 0 0 3px #e67e22,0 0 12px 4px rgba(230,126,34,.5);background:rgba(255,200,140,.3);animation:hspo .6s ease-in-out infinite alternate}
-@keyframes hspb{from{box-shadow:0 0 0 3px #1f6fd1,0 0 4px 1px rgba(31,111,209,.3)}to{box-shadow:0 0 0 3px #1f6fd1,0 0 16px 7px rgba(31,111,209,.65)}}
-@keyframes hspg{from{box-shadow:0 0 0 3px #1f9d55,0 0 4px 1px rgba(31,157,85,.3)}to{box-shadow:0 0 0 3px #1f9d55,0 0 16px 7px rgba(31,157,85,.65)}}
-@keyframes hspv{from{box-shadow:0 0 0 3px #8e44c9,0 0 4px 1px rgba(142,68,201,.3)}to{box-shadow:0 0 0 3px #8e44c9,0 0 16px 7px rgba(142,68,201,.65)}}
-@keyframes hspo{from{box-shadow:0 0 0 3px #e67e22,0 0 4px 1px rgba(230,126,34,.3)}to{box-shadow:0 0 0 3px #e67e22,0 0 16px 7px rgba(230,126,34,.65)}}
-.zf .hsv g.c1:not(.cb) ellipse,.zf .hsv g.c1:not(.cb) .ln{stroke:#1f6fd1}.zf .hsv g.c1:not(.cb) .hd{fill:#1f6fd1}.zf .hsv g.c1 ellipse{fill:rgba(120,180,255,.3)}
-.zf .hsv g.c2:not(.cb) ellipse,.zf .hsv g.c2:not(.cb) .ln{stroke:#1f9d55}.zf .hsv g.c2:not(.cb) .hd{fill:#1f9d55}.zf .hsv g.c2 ellipse{fill:rgba(140,230,170,.3)}
-.zf .hsv g.c3:not(.cb) ellipse,.zf .hsv g.c3:not(.cb) .ln{stroke:#8e44c9}.zf .hsv g.c3:not(.cb) .hd{fill:#8e44c9}.zf .hsv g.c3 ellipse{fill:rgba(210,170,255,.3)}
-.zf .hsv g.c4:not(.cb) ellipse,.zf .hsv g.c4:not(.cb) .ln{stroke:#e67e22}.zf .hsv g.c4:not(.cb) .hd{fill:#e67e22}.zf .hsv g.c4 ellipse{fill:rgba(255,200,140,.3)}
+/* 同じ図で2つめ以降の語は色を変える（赤→水色→黄緑→ピンク→オレンジ、明るい色） */
+.zf .hs.fl.c1{box-shadow:0 0 0 3px #14b4ff,0 0 12px 4px rgba(20,180,255,.5);background:rgba(150,225,255,.4);animation:hspb .6s ease-in-out infinite alternate}
+.zf .hs.fl.c2{box-shadow:0 0 0 3px #2ee05a,0 0 12px 4px rgba(46,224,90,.5);background:rgba(170,255,190,.4);animation:hspg .6s ease-in-out infinite alternate}
+.zf .hs.fl.c3{box-shadow:0 0 0 3px #ff4fd8,0 0 12px 4px rgba(255,79,216,.5);background:rgba(255,180,240,.4);animation:hspv .6s ease-in-out infinite alternate}
+.zf .hs.fl.c4{box-shadow:0 0 0 3px #ff9a1a,0 0 12px 4px rgba(255,154,26,.5);background:rgba(255,215,150,.4);animation:hspo .6s ease-in-out infinite alternate}
+@keyframes hspb{from{box-shadow:0 0 0 3px #14b4ff,0 0 4px 1px rgba(20,180,255,.3)}to{box-shadow:0 0 0 3px #14b4ff,0 0 16px 7px rgba(20,180,255,.65)}}
+@keyframes hspg{from{box-shadow:0 0 0 3px #2ee05a,0 0 4px 1px rgba(46,224,90,.3)}to{box-shadow:0 0 0 3px #2ee05a,0 0 16px 7px rgba(46,224,90,.65)}}
+@keyframes hspv{from{box-shadow:0 0 0 3px #ff4fd8,0 0 4px 1px rgba(255,79,216,.3)}to{box-shadow:0 0 0 3px #ff4fd8,0 0 16px 7px rgba(255,79,216,.65)}}
+@keyframes hspo{from{box-shadow:0 0 0 3px #ff9a1a,0 0 4px 1px rgba(255,154,26,.3)}to{box-shadow:0 0 0 3px #ff9a1a,0 0 16px 7px rgba(255,154,26,.65)}}
+.zf .hsv g.c1:not(.cb) ellipse,.zf .hsv g.c1:not(.cb) .ln{stroke:#14b4ff}.zf .hsv g.c1:not(.cb) .hd{fill:#14b4ff}.zf .hsv g.c1 ellipse{fill:rgba(150,225,255,.4)}
+.zf .hsv g.c2:not(.cb) ellipse,.zf .hsv g.c2:not(.cb) .ln{stroke:#2ee05a}.zf .hsv g.c2:not(.cb) .hd{fill:#2ee05a}.zf .hsv g.c2 ellipse{fill:rgba(170,255,190,.4)}
+.zf .hsv g.c3:not(.cb) ellipse,.zf .hsv g.c3:not(.cb) .ln{stroke:#ff4fd8}.zf .hsv g.c3:not(.cb) .hd{fill:#ff4fd8}.zf .hsv g.c3 ellipse{fill:rgba(255,180,240,.4)}
+.zf .hsv g.c4:not(.cb) ellipse,.zf .hsv g.c4:not(.cb) .ln{stroke:#ff9a1a}.zf .hsv g.c4:not(.cb) .hd{fill:#ff9a1a}.zf .hsv g.c4 ellipse{fill:rgba(255,215,150,.4)}
 </style>
 </head>
 <body>
