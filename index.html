@@ -299,6 +299,13 @@ body.wmode #big,body.wmode .tlw,body.wmode .card.sum,body.wmode .ctl,body.wmode 
 
 /* 図のサムネは70%（みや指定）。はみ出す章は engine の fitFigs でさらに小さく */
 .st .figs figure{flex:0 1 126px;max-width:224px}
+
+/* 2026-12-18 みや：ほかの教科・単元へのボタンはなし、トップへのボタンだけ（上と一番左下） */
+.nav,.pn,.sib{display:none!important}
+.topb{display:inline-block;font:800 13px var(--display);text-decoration:none;color:var(--fg);background:#fff;border:2px solid var(--brown);border-radius:999px;padding:2px 12px;box-shadow:0 2px 0 var(--brown)}
+.topb::before{content:"◀ "}
+.topb:hover{transform:translateY(1px);box-shadow:0 1px 0 var(--brown)}
+.topf{display:flex;justify-content:flex-start;margin:18px 0 6px}
 .fh .qzs{margin-left:8px;font:700 13px "Zen Maru Gothic",sans-serif;color:#fff;background:#ff6a2b;border:2px solid #5e4329;border-radius:999px;padding:2px 12px;cursor:pointer;vertical-align:middle;box-shadow:0 2px 0 #5e4329}
 .fh .qzs:active{transform:translateY(2px);box-shadow:none}
 .fl.qzbox{box-shadow:0 0 0 3px #ff6a2b,0 3px 0 #5e4329}
@@ -335,11 +342,12 @@ button.w.k.qzok{outline:3px solid #2ec46b!important;outline-offset:2px;border-ra
    <li>流れの右下の「こたえ」で、その章の答えが全部出ます。<br>「消す」で空欄にもどります。</li>
    <li>ストリームの右の緑のスピーカーで、読み上げが始まります。右上のスピーカーで速さを変えられます。</li>
    <li>図を押すと、大きく見られます。</li>
+   <li>「理科ストリームトップへ」で、マスプリストリームの目次にもどります。ほかの単元へは目次から行きます。</li>
    <li>「答えを全部見せる」で、全部の答えが出ます。</li>
   </ul>
  </div>
  <section class="hero">
-  <div class="eyebrow ebx"><span>理科ストリーム</span><a class="sib kou" href="https://myouga3bon.github.io/koumin-nagare/">公民ストリーム</a><a class="sib chi" href="https://myouga3bon.github.io/chiri-nagare/">地理ストリーム</a><a class="sib rek" href="https://myouga3bon.github.io/rekishi-nagare/">歴史ストリーム</a></div>
+  <div class="eyebrow ebx"><span>理科ストリーム</span><a class="topb" href="https://myouga3bon.github.io/masupuri-stream/#rika">理科ストリームトップへ</a></div>
   <nav class="nav scroll" id="nav" aria-label="単元をえらぶ"></nav>
   <div class="ttl"><h1><span class="pill" id="pill"></span>の流れ</h1><span class="mpt" id="mpt"></span></div>
   <p id="lead"></p>
@@ -356,6 +364,7 @@ button.w.k.qzok{outline:3px solid #2ec46b!important;outline-offset:2px;border-ra
  </div>
  <main class="chs" id="chs"></main>
  <nav class="pn" id="pn" aria-label="前後の単元"></nav>
+ <div class="topf"><a class="topb" href="https://myouga3bon.github.io/masupuri-stream/#rika">理科ストリームトップへ</a></div>
  <footer>緑の線のことばをタッチすると、読みと意味が出ます。水色の空欄はマスプリの語句で、章ごとに番号が付いています。空欄を押すと答え（ふりがな付き）が出て、もう一度押すと意味が出ます。各ストリームの「見る」でその章の答えが全部出て、「クリア」で空欄にもどります。「答えを全部見せる」で全部の答えが出ます。</footer>
 </div>
 <svg id="links" aria-hidden="true" style="position:absolute;left:0;top:0;pointer-events:none;z-index:4;overflow:visible"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d6453d"/></marker></defs><g id="lk"></g></svg>
