@@ -231,6 +231,20 @@ button.w.say:not(.k) .bs::after,button.w.say .bs.sh::after{left:-3px;right:-3px}
 .figs .hsv g.fl .ln{stroke-dasharray:1;animation:hsd .7s ease-out,hsb .6s ease-in-out .7s 4 alternate}
 @keyframes hsd{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes hsb{to{opacity:.5}}
+/* 図の拡大（u01で試し中）：流れボックスに重ねる */
+.zf{position:fixed;z-index:60;background:#fff;border:3px solid #e2483d;border-radius:16px;box-shadow:0 6px 0 var(--brown),0 10px 30px rgba(0,0,0,.25);padding:10px 10px 6px;max-height:calc(100vh - 20px);overflow:auto}
+.zf .figs{display:block;margin:0}
+.zf .fw{display:block;position:relative}
+.zf img{display:block;width:100%;height:auto;border-radius:8px}
+.zf .zc{margin:4px 0 0;text-align:center;font:700 13px var(--display)}
+.zf .x{position:absolute;top:4px;right:6px;z-index:2;width:30px;height:30px;border-radius:50%;border:2px solid var(--brown);background:#fff;font:900 17px/1 var(--display);cursor:pointer}
+.zf .hs.fl{animation:hsp .6s ease-in-out infinite alternate}
+.zf .hsv g.fl{animation:none;opacity:1}
+.zf .hsv g.fl .bl{animation:hsb .6s ease-in-out infinite alternate}
+.zf .hsv g.fl .ln{animation:hsd .7s ease-out,hsb .6s ease-in-out .7s infinite alternate}
+.zf.dock{left:4vw;width:92vw;bottom:10px;top:auto;max-height:48vh}
+.zf.dock img{max-height:38vh;width:auto;max-width:100%;margin:0 auto}
+.zf.dock .fw{width:fit-content;margin:0 auto}
 </style>
 </head>
 <body>
@@ -2501,7 +2515,7 @@ G:{
 '地熱発電':['ちねつはつでん','地下のマグマの熱でできた水蒸気を使う発電。',1],
 'バイオマス発電':['バイオマスはつでん','生物由来の資源を使う発電。',1]
 }});
-Object.assign(ERAS.find(e=>e.id==='u01'),{big:1,voice:1,
+Object.assign(ERAS.find(e=>e.id==='u01'),{big:1,voice:1,zf:1,
 vo:[
 ["顕微鏡にレンズをつけるときは、先に[[接眼レンズ]]、あとで[[対物レンズ]]をつけるんだ。先に接眼レンズをつけておくと、筒の中にほこりが入らないんだよ。",
  "観察するものは[[スライドガラス]]にのせて、[[カバーガラス]]をかけるよ。これを[[プレパラート]]っていうんだ。",
@@ -3438,7 +3452,24 @@ const FLASH=window.FLASH=b=>{if(!b||!b.dataset)return;const w=b.dataset.w,sc=b.c
  const els=[...sc.querySelectorAll('.figs [data-k]')].filter(x=>x.dataset.k===w);if(!els.length)return;
  document.querySelectorAll('.figs .fl').forEach(x=>{if(!els.includes(x))x.classList.remove('fl')});
  els.forEach(x=>{x.classList.remove('fl');void x.offsetWidth;x.classList.add('fl');clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove('fl'),3400)});
- new Set(els.map(x=>x.closest('figure'))).forEach(f=>{f.classList.remove('foc');void f.offsetWidth;f.classList.add('foc');clearTimeout(f._t);f._t=setTimeout(()=>f.classList.remove('foc'),3400)})};
+ new Set(els.map(x=>x.closest('figure'))).forEach(f=>{f.classList.remove('foc');void f.offsetWidth;f.classList.add('foc');clearTimeout(f._t);f._t=setTimeout(()=>f.classList.remove('foc'),3400)});
+ if(E&&E.zf)ZF.show(els[0].closest('figure'),w,b)};
+// 図の拡大（E.zf）：流れボックスに重ねて図を大きく出し、効果を出しつづける
+const ZF=window.ZF=(()=>{const z=document.createElement('div');z.className='zf';z.hidden=true;document.body.appendChild(z);let fig=null,n=0;
+ const place=()=>{if(z.hidden||!fig)return;const ch=fig.closest('.ch'),fl=ch&&ch.querySelector('[aria-label^="流れ"]'),st=ch&&ch.querySelector('.st');if(!fl)return;
+  const r=fl.getBoundingClientRect(),sr=st.getBoundingClientRect();
+  if(r.left>sr.right-4){z.classList.remove('dock');z.style.left=Math.max(8,r.left-10)+'px';z.style.width=Math.min(innerWidth-16,r.width+20)+'px';const h=z.offsetHeight;z.style.top=Math.max(10,Math.min(Math.max(r.top,10),innerHeight-h-10))+'px'}
+  else{z.classList.add('dock');z.style.left='';z.style.width='';z.style.top=''}};
+ const show=(f,w)=>{if(!f)return;const same=fig===f&&!z.hidden;fig=f;n++;
+  if(!same){const im=f.querySelector('img'),cap=f.querySelector('figcaption');z.innerHTML=`<button type="button" class="x" aria-label="とじる">×</button><div class="figs"><span class="fw"></span></div><p class="zc"></p>`;
+   const fw=f.querySelector('.fw').cloneNode(true);fw.querySelector('img').loading='eager';z.querySelector('.fw').replaceWith(fw);z.querySelector('.zc').textContent=cap?cap.textContent:''}
+  z.querySelectorAll('[data-k]').forEach(x=>{x.classList.remove('fl');if(x.dataset.k===w){void x.getBoundingClientRect();x.classList.add('fl')}});
+  z.hidden=false;place();const im=z.querySelector('img');if(im&&!im.complete)im.onload=place};
+ const hide=()=>{z.hidden=true;fig=null};
+ z.addEventListener('click',ev=>{if(ev.target.closest('.x'))hide()});
+ document.addEventListener('click',ev=>{if(z.hidden||ev.target.closest('.zf,button.w,.play'))return;hide()});
+ addEventListener('scroll',place,{passive:true});addEventListener('resize',place);addEventListener('hashchange',hide);
+ return {show,hide,get open(){return !z.hidden},get n(){return n}}})();
 document.addEventListener('click',ev=>{
  if(ev.target.closest('.pop .x')){const b=cur;close();b&&b.focus();return}
  if(ev.target.closest('.pop'))return;
@@ -3500,10 +3531,10 @@ const ulStop=()=>{if(tm){clearInterval(tm);tm=null}};
 const exb=document.createElement('div');exb.className='exb';exb.hidden=true;document.body.appendChild(exb);
 const hideEx=()=>{exb.hidden=true};
 const showEx=(it,sec)=>{exb.innerHTML='<b>プラス</b>'+it.t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));exb.hidden=false;
- const fl=sec.querySelector('.fl').getBoundingClientRect(),st=sec.querySelector('.st').getBoundingClientRect(),pr=it.p.getBoundingClientRect();
+ const fl=sec.querySelector('[aria-label^="流れ"]').getBoundingClientRect(),st=sec.querySelector('.st').getBoundingClientRect(),pr=it.p.getBoundingClientRect();
  if(fl.left>st.right-4){exb.className='exb side';exb.style.width=(fl.width-24)+'px';exb.style.left=(fl.left+scrollX+12)+'px';exb.style.top=(pr.top+scrollY)+'px';exb.style.bottom=''}
  else{exb.className='exb dock';exb.style.width='';exb.style.left='';exb.style.top=''}};
-const stop=()=>{if(ss)ss.cancel();if(aud){aud.pause();aud=null}if(raf){cancelAnimationFrame(raf);raf=0}hideEx();lastP=null;if(run){run.btn.classList.remove('on');run.btn.querySelector('i').innerHTML=SPK;ulStop();run.sec.querySelectorAll('.rd,.say,.ul').forEach(x=>x.classList.remove('rd','say','ul'));run=null}};
+const stop=()=>{if(window.ZF)ZF.hide();if(ss)ss.cancel();if(aud){aud.pause();aud=null}if(raf){cancelAnimationFrame(raf);raf=0}hideEx();lastP=null;if(run){run.btn.classList.remove('on');run.btn.querySelector('i').innerHTML=SPK;ulStop();run.sec.querySelectorAll('.rd,.say,.ul').forEach(x=>x.classList.remove('rd','say','ul'));run=null}};
 const items=(sec,ci)=>{const out=[];const ps=[...sec.querySelectorAll('.st > p, .st > .why')];const ex=(E.ex&&E.ex[ci])||[];
  const walk=(n,p)=>{for(const c of n.childNodes){if(c.nodeType===3){const t=c.textContent.trim();if(t)out.push({t,p})}else if(c.nodeType===1){if(c.tagName==='RT')continue;if(c.matches('button.w')){out.push({w:c.dataset.w,el:c,p});continue}walk(c,p)}}};
  const vo=(E.vo&&E.vo[ci])||[];
@@ -3519,14 +3550,14 @@ const playA=(btn,sec,ci)=>{const q=items(sec,ci),ps=[...sec.querySelectorAll('.s
  for(const it of q){if(it.ex){groups.push([it]);cur=null;continue}if(!cur||cur[0].p!==it.p){cur=[it];groups.push(cur)}else cur.push(it)}
  const clips=A()[ci]||[];run={btn,sec};const me=run;btn.classList.add('on');btn.querySelector('i').innerHTML=STP;let gi=0;
  const next=()=>{if(run!==me)return;if(gi>=groups.length||gi>=clips.length){stop();return}const g=groups[gi],c=clips[gi];gi++;
-  const p=g[0].p;sec.querySelectorAll('.rd').forEach(x=>x!==p&&x.classList.remove('rd'));p.classList.add('rd');
+  const z0=window.ZF?ZF.n:0;const p=g[0].p;sec.querySelectorAll('.rd').forEach(x=>x!==p&&x.classList.remove('rd'));p.classList.add('rd');
   if(g[0].ex)showEx(g[0],sec);else if(lastP!==p)hideEx();lastP=p;
   const st=g.map((it,k)=>{let chars=[];if(!it.ex&&!it.el&&it.k!=null)chars=segs(it.p)[it.k]||[];return{it,chars,done:0,on:false,s:c.seg[k]||c.seg[c.seg.length-1]}});
   const tick=()=>{if(run!==me||!aud)return;const t=aud.currentTime;
    for(const x of st){if(t<x.s[0])continue;if(!x.on){x.on=true;if(x.it.el){sec.querySelectorAll('.say').forEach(y=>y.classList.remove('say'));x.it.el.classList.add('open','say');window.FLASH&&FLASH(x.it.el)}}
     if(x.chars.length){const f=Math.min(1,(t-x.s[0])/Math.max(.05,x.s[1]-x.s[0]));const n=Math.ceil(x.chars.length*f);for(;x.done<n;x.done++)x.chars[x.done].classList.add('ul')}}
    raf=requestAnimationFrame(tick)};
-  aud=new Audio('audio/'+E.id+'/'+c.f);aud.playbackRate=RATE;aud.defaultPlaybackRate=RATE;aud.onended=()=>{if(run!==me)return;for(const x of st){x.on=true;for(;x.done<x.chars.length;x.done++)x.chars[x.done].classList.add('ul');if(x.it.el)x.it.el.classList.add('open')}cancelAnimationFrame(raf);raf=0;aud=null;setTimeout(next,(g[0].ex?350:250)*2)};
+  aud=new Audio('audio/'+E.id+'/'+c.f);aud.playbackRate=RATE;aud.defaultPlaybackRate=RATE;aud.onended=()=>{if(run!==me)return;for(const x of st){x.on=true;for(;x.done<x.chars.length;x.done++)x.chars[x.done].classList.add('ul');if(x.it.el)x.it.el.classList.add('open')}cancelAnimationFrame(raf);raf=0;aud=null;if(window.ZF&&ZF.open&&ZF.n!==z0){setTimeout(()=>{if(run!==me)return;ZF.hide();setTimeout(next,250)},3000);return}setTimeout(next,(g[0].ex?350:250)*2)};
   aud.onerror=()=>{if(run===me){aud=null;setTimeout(next,50)}};
   aud.play().then(()=>{raf=requestAnimationFrame(tick)}).catch(()=>{stop()})};
  next()};
