@@ -3860,7 +3860,7 @@ inject();const chs=$('#chs');if(chs)new MutationObserver(()=>{stop();inject()}).
 
 </script>
 <script>
-/* ストリームまとめボックス（.beats）がはみ出すとき（スマホ）に、線路の上の電車を左右に動かしてスクロールするバーを出す。4教科共通。 */
+/* ストリームまとめボックス（.beats）がはみ出すとき（スマホ）に、川の上の船を左右に動かしてスクロールするバーを出す。4教科共通。 */
 (function(){
 if(window.__STBAR)return;window.__STBAR=1;
 var TW=36;
@@ -3868,13 +3868,11 @@ var css='.stbar{display:none;align-items:center;gap:8px;margin:6px 4px 0;height:
 +'.stbar.on{display:flex}'
 +'.stbar .stx{flex:none;white-space:nowrap}'
 +'.stbar .rail{position:relative;flex:1;height:34px;touch-action:none;cursor:pointer}'
-+'.stbar .rail::before{content:"";position:absolute;left:0;right:0;top:23px;height:6px;background:repeating-linear-gradient(90deg,rgba(94,67,41,.45) 0 2px,transparent 2px 7px)}'
-+'.stbar .rail::after{content:"";position:absolute;left:0;right:0;top:25px;height:2px;border-radius:1px;background:rgba(94,67,41,.6)}'
-+'.stbar .sts{position:absolute;top:19px;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:#fff;border:1.5px solid #5e4329;box-sizing:border-box;z-index:1;font:700 9px/12px var(--display,sans-serif);text-align:center;font-style:normal;color:#5e4329}'
++'.stbar .rail::before{content:"";position:absolute;left:0;right:0;top:19px;height:12px;border-radius:6px;background:linear-gradient(90deg,#e6f5fc,#6fbde4)}'+'.stbar .sts{position:absolute;top:18px;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:#fff;border:1.5px solid #5e4329;box-sizing:border-box;z-index:1;font:700 9px/12px var(--display,sans-serif);text-align:center;font-style:normal;color:#5e4329}'
 +'.stbar .trn{position:absolute;top:0;left:0;width:'+TW+'px;height:20px;z-index:2;filter:drop-shadow(0 1px 0 rgba(94,67,41,.35))}'
 +'.stbar.drag .trn{transform:translateY(-1px)}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-var SVG='<svg class="trn" viewBox="0 0 36 20" aria-hidden="true"><rect x="1" y="1" width="34" height="14" rx="5" fill="#ff8a3d" stroke="#5e4329" stroke-width="1.5"/><rect x="5" y="4" width="7" height="5" rx="1.5" fill="#fff"/><rect x="14.5" y="4" width="7" height="5" rx="1.5" fill="#fff"/><rect x="24" y="4" width="7" height="5" rx="1.5" fill="#fff"/><rect x="1.5" y="11" width="33" height="2" fill="#fff4e6"/><circle cx="9" cy="17" r="2.6" fill="#5e4329"/><circle cx="27" cy="17" r="2.6" fill="#5e4329"/></svg>';
+var SVG='<svg class="trn" viewBox="0 0 36 20" aria-hidden="true"><path d="M2 13 L34 13 L29 19 L7 19 Z" fill="#ff8a3d" stroke="#5e4329" stroke-width="1.5" stroke-linejoin="round"/><rect x="9" y="6" width="16" height="7" rx="2" fill="#fff" stroke="#5e4329" stroke-width="1.3"/><rect x="21" y="1.5" width="4" height="5" fill="#5e4329"/><circle cx="13.5" cy="9.5" r="1.4" fill="#7cc3e6"/><circle cx="18.5" cy="9.5" r="1.4" fill="#7cc3e6"/></svg>';
 function bg(el){var q=[el],n=0;while(q.length&&n<40){var e=q.shift();n++;var c=getComputedStyle(e).backgroundColor;if(c&&c!='transparent'&&!/rgba\([^)]*,\s*0\)$/.test(c))return c;for(var k=0;k<e.children.length;k++)q.push(e.children[k]);}return ''}
 function upd(b,bar){
   var over=b.scrollWidth-b.clientWidth>8;
