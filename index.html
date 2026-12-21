@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#7fbfe9">
-<meta name="claude:search" content="中学理科を単元ごとに、上のあらすじ、左のストリーム、右の流れ図で理解する学習サイト。赤字の語句は空欄になっていて押すと答えが出る。緑の線のことばをタッチすると読みと意味が出る。クリーム地にパステルの枠。">
+<meta name="claude:search" content="中学理科を単元ごとに、上の大ストリーム図とストリームまとめボックス、左のストリーム、右の流れボックスで理解する学習サイト。赤字の語句は空欄になっていて押すと答えが出る。緑の線のことばをタッチすると読みと意味が出る。クリーム地にパステルの枠。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -346,11 +346,12 @@ button.w.k.qzok{outline:3px solid #2ec46b!important;outline-offset:2px;border-ra
  <div class="how" id="how" role="dialog" aria-label="サイトのつかいかた" hidden><button type="button" class="x" id="howX" aria-label="とじる">×</button>
   <p class="hh">サイトのつかいかた</p>
   <ul>
+   <li>上から、<b>大ストリーム</b>（単元の大事な一文）→<b>大ストリーム図</b>→<b>ストリームまとめボックス</b>（6つの箱）。その下の左が<b>ストリーム1～6</b>、右が<b>流れボックス</b>と<b>流れクイズ</b>です。<br>スマホでは、まとめボックスの下の船を左右に動かすと、6つの箱が見られます。</li>
    <li><span class="u">緑の線</span>のことばをタッチすると、読みと意味が出ます。</li>
    <li><span class="k">水色の空欄</span>はマスプリの語句です。章ごとに番号が付いています。</li>
    <li>空欄を押すと、答え（ふりがな付き）が出ます。<br>もう一度押すと、意味が出ます。</li>
-   <li>流れの空欄の右の<span class="q">?</span>を押すと、ヒントが出ます。</li>
-   <li>流れの右下の「こたえ」で、その章の答えが全部出ます。<br>「消す」で空欄にもどります。</li>
+   <li>流れボックスの空欄の右の<span class="q">?</span>を押すと、ヒントが出ます。</li>
+   <li>流れボックスの右下の「こたえ」で、その章の答えが全部出ます。<br>「消す」で空欄にもどります。</li>
    <li>ストリームの右の緑のスピーカーで、読み上げが始まります。右上のスピーカーで速さを変えられます。</li>
    <li>図を押すと、大きく見られます。</li>
    <li>いちばん下のボタンで、前後の単元や「理科ストリームトップへ」（マスプリストリームの目次）に行けます。</li>
@@ -366,7 +367,7 @@ button.w.k.qzok{outline:3px solid #2ec46b!important;outline-offset:2px;border-ra
  <section class="card big" id="big" hidden><h2 id="big-h"></h2></section>
  <div class="card tlw"><div class="tl" id="tl"></div></div>
  <section class="card sum" aria-labelledby="sum-h">
-  <h2 id="sum-h">あらすじ</h2>
+  <h2 id="sum-h">ストリームまとめボックス</h2>
   <p class="catch" id="catch"></p>
   <ol class="beats" id="beats"></ol>
  </section>
@@ -3554,7 +3555,7 @@ const drawLinks=()=>{const de=document.documentElement;links.setAttribute('width
 const render=e=>{if(e.zf==null)e.zf=1;E=e;window.E=e;G=e.G;close();{const n=+e.id.slice(1),g=n<=10?1:n<=20?2:3,l=document.querySelector('link[rel=icon]');if(l)l.href='icon-rika'+g+'.png'}// タブのアイコンを中1〜中3で切りかえ
  document.title=e.short+'｜理科ストリーム';
  nav.querySelectorAll('a[data-id]').forEach(a=>a.setAttribute('aria-current',a.dataset.id===e.id?'page':'false'));
- $('#pill').textContent=e.name;$('#mpt').textContent='マスプリ：'+e.mp;$('#lead').textContent=e.lead+(e.big?'上の大ストリームで全体をつかみ、':'上のあらすじで全体をつかみ、')+'下で「ストリーム」と「流れ」を見くらべよう。';
+ $('#pill').textContent=e.name;$('#mpt').textContent='マスプリ：'+e.mp;$('#lead').textContent=e.lead+(e.big?'上の大ストリームで全体をつかみ、':'上のストリームまとめボックスで全体をつかみ、')+'下で「ストリーム」と「流れ」を見くらべよう。';
  // route map
  tl.className='rt';
  tl.innerHTML='<div class="line"></div>'+e.beats.map((b,i)=>`<button type="button" class="ev" style="--c:var(--${COLS[i%6]})" data-y="${esc(b[4])}" data-to="c${b[3]}" aria-label="${esc(b[0])}　ストリーム${b[3]}へ"><span class="pic" style="background-image:url(svg/${esc(e.sv[i])}.svg)"><span class="n">${i+1}</span></span><span class="k">${esc(b[0])}</span><small class="dot">${esc(b[1])}</small></button>`).join('');
