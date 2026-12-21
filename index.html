@@ -3859,5 +3859,54 @@ inject();const chs=$('#chs');if(chs)new MutationObserver(()=>{stop();inject()}).
 })();
 
 </script>
+<script>
+/* ストリームまとめボックス（.beats）がはみ出すとき（スマホ）に「スクロールでかくにん！」バーを出す。4教科共通。 */
+(function(){
+if(window.__STBAR)return;window.__STBAR=1;
+var css='.stbar{display:none;margin:8px 4px 2px;padding:7px 14px 8px;border:2px solid var(--brown,#5e4329);border-radius:999px;background:#fffaf0;color:var(--brown,#5e4329);font:700 14px/1.2 var(--display,"Zen Maru Gothic",sans-serif);cursor:pointer;user-select:none;-webkit-user-select:none;box-shadow:0 2px 0 rgba(94,67,41,.25)}'
++'.stbar.on{display:block}'
++'.stbar .stt{display:flex;align-items:center;justify-content:center;gap:8px}'
++'.stbar .sta{display:inline-block;animation:stbn 1.1s ease-in-out infinite}'
++'.stbar.end .sta{animation:none}'
++'.stbar .stk{position:relative;height:6px;margin-top:6px;border-radius:3px;background:rgba(94,67,41,.15);overflow:hidden}'
++'.stbar .sth{position:absolute;top:0;bottom:0;left:0;border-radius:3px;background:#ff8a3d;transition:left .15s,width .15s}'
++'@keyframes stbn{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}'
++'@media(prefers-reduced-motion:reduce){.stbar .sta{animation:none}}';
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+function upd(b,bar){
+  var over=b.scrollWidth-b.clientWidth>8;
+  bar.classList.toggle('on',over);if(!over)return;
+  var max=b.scrollWidth-b.clientWidth,p=max?b.scrollLeft/max:0,w=b.clientWidth/b.scrollWidth;
+  var th=bar.querySelector('.sth');th.style.width=(w*100)+'%';th.style.left=(p*(1-w)*100)+'%';
+  var end=b.scrollLeft>=max-4;bar.classList.toggle('end',end);
+  bar.querySelector('.stx').textContent=end?'さいしょにもどる':'スクロールでかくにん！';
+  bar.querySelector('.sta').textContent=end?'◀':'▶▶';
+  var sw=bar.querySelector('.stw');sw.textContent=end?'':'👉';
+}
+function hook(b){
+  if(b.__stb)return;b.__stb=1;
+  var bar=document.createElement('div');bar.className='stbar';bar.setAttribute('role','button');bar.setAttribute('aria-label','ストリームまとめボックスを横にスクロール');
+  bar.innerHTML='<div class="stt"><span class="stw">👉</span><span class="stx">スクロールでかくにん！</span><span class="sta">▶▶</span></div><div class="stk"><div class="sth"></div></div>';
+  b.parentNode.insertBefore(bar,b.nextSibling);
+  bar.addEventListener('click',function(){
+    var max=b.scrollWidth-b.clientWidth;
+    if(b.scrollLeft>=max-4)b.scrollTo({left:0,behavior:'smooth'});
+    else b.scrollBy({left:Math.max(120,b.clientWidth*0.85),behavior:'smooth'});
+  });
+  b.addEventListener('scroll',function(){upd(b,bar)},{passive:true});
+  if(window.ResizeObserver)new ResizeObserver(function(){upd(b,bar)}).observe(b);
+  upd(b,bar);setTimeout(function(){upd(b,bar)},400);
+}
+function scan(){
+  document.querySelectorAll('.beats').forEach(function(b){
+    if(b.__stb&&!(b.nextSibling&&b.nextSibling.classList&&b.nextSibling.classList.contains('stbar')))b.__stb=0;
+    hook(b);
+  });
+}
+var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(scan,60)}).observe(document.body,{childList:true,subtree:true});
+window.addEventListener('resize',function(){document.querySelectorAll('.beats').forEach(function(b){var n=b.nextSibling;if(n&&n.classList&&n.classList.contains('stbar'))upd(b,n)})});
+scan();
+})();
+</script>
 </body>
 </html>
