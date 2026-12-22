@@ -3874,7 +3874,7 @@ var css='.card.tlw{position:relative}'
 +'.stbar.drag .ar{transform:scale(1.12)}'
 +'.stbar .dt{position:absolute;top:23px;width:8px;height:8px;margin-left:-4px;border-radius:50%;border:1.2px solid #5e4329;box-sizing:border-box;background:#fff}'
 +'.stpk{position:absolute;pointer-events:none;border:1.25px solid #f6a5b8;background:rgba(246,165,184,.16);border-radius:12px;box-sizing:border-box;z-index:3;animation:stpk 1.2s ease-in-out infinite}'
-+'.stbar .fk{position:absolute;top:33px;z-index:2;padding:2.4px 8px;border-radius:10px;background:#fde0e8;color:#5e4329;font:700 9.6px/1.2 var(--display,"Zen Maru Gothic",sans-serif);white-space:nowrap;pointer-events:none}'+'.stbar.on{margin-bottom:26px}'+'#tl [data-to],.beats>*{transition:scale .2s}#tl [data-to].stcur,.beats>.stcur{scale:1.05;z-index:2}.beats>*{transform-origin:50% 0}.beats.stsc{padding-top:20px!important;padding-bottom:16px!important;padding-left:9px!important;padding-right:9px!important}.stbar:not(.drag) .ar,.stbar:not(.drag) .fk{transition:left .25s}'+'.beats::-webkit-scrollbar{height:7px}.beats::-webkit-scrollbar-track{background:transparent}.beats::-webkit-scrollbar-thumb{background:#e3e3e3;border-radius:4px}.beats::-webkit-scrollbar-button{display:none;width:0;height:0}@supports not selector(::-webkit-scrollbar){.beats{scrollbar-width:thin;scrollbar-color:#e3e3e3 transparent}}'+'.hpimg{display:inline-block;background:center/contain no-repeat}'+'h3 .hpic,h2 .hpic{width:1.45em;height:1.45em;vertical-align:-.36em;margin:0 .1em 0 -.2em;flex:none}'+'@keyframes stpk{0%,100%{opacity:1}50%{opacity:.25}}'
++'.stbar .fk{position:absolute;top:33px;z-index:2;padding:2.4px 8px;border-radius:10px;background:#fde0e8;color:#5e4329;font:700 9.6px/1.2 var(--display,"Zen Maru Gothic",sans-serif);white-space:nowrap;pointer-events:none}'+'.stbar.on{margin-bottom:26px}'+'#tl [data-to],.beats>*{transition:scale .2s}#tl [data-to].stcur,.beats>.stcur{scale:1.05;z-index:2}.beats>*{transform-origin:50% 0}.beats.stsc{padding-top:20px!important;padding-bottom:16px!important;padding-left:9px!important;padding-right:9px!important}.stbar:not(.drag) .ar,.stbar:not(.drag) .fk{transition:left .25s}'+'.beats::-webkit-scrollbar{height:7px}.beats::-webkit-scrollbar-track{background:transparent}.beats::-webkit-scrollbar-thumb{background:#e3e3e3;border-radius:4px}.beats::-webkit-scrollbar-button{display:none;width:0;height:0}@supports not selector(::-webkit-scrollbar){.beats{scrollbar-width:thin;scrollbar-color:#e3e3e3 transparent}}'+'.hpimg{display:inline-block;background:center/contain no-repeat}'+'@media(min-width:940px) and (max-width:1179px){.beats{grid-template-columns:repeat(6,minmax(128px,1fr))!important;column-gap:12px!important}}'+'h3 .hpic,h2 .hpic{width:1.45em;height:1.45em;vertical-align:-.36em;margin:0 .1em 0 -.2em;flex:none}'+'@keyframes stpk{0%,100%{opacity:1}50%{opacity:.25}}'
 +'@media(prefers-reduced-motion:reduce){.stpk{animation:none}}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 var ARR='<svg class="ar" viewBox="0 0 22 22" width="31" height="31" aria-hidden="true"><path d="M11 2 L20 14 L14.5 14 L14.5 20 L7.5 20 L7.5 14 L2 14 Z" fill="#ff8a3d" stroke="#5e4329" stroke-width="1.5" stroke-linejoin="round"/></svg>';
@@ -3886,7 +3886,10 @@ function sx(bar,n){var R=bar.getBoundingClientRect(),es=sts(),xs=[];for(var i=0;
   if(!ok||xs[n-1]-xs[0]<R.width*.4){xs=[];for(var j=0;j<n;j++)xs.push(AW/2+j/(n-1)*(R.width-AW))}return xs}
 function p2x(xs,p){var f=p*(xs.length-1),i=Math.min(xs.length-2,Math.floor(f));return xs[i]+(xs[i+1]-xs[i])*(f-i)}
 function x2p(xs,x){var n=xs.length;if(x<=xs[0])return 0;if(x>=xs[n-1])return 1;for(var i=0;i<n-1;i++)if(x<=xs[i+1])return (i+(x-xs[i])/(xs[i+1]-xs[i]))/(n-1);return 1}
-function setCur(b,i){var es=sts();[].forEach.call(document.querySelectorAll('.stcur'),function(e){e.classList.remove('stcur')});if(i<0)return;if(es[i])es[i].classList.add('stcur');if(b.children[i])b.children[i].classList.add('stcur')}
+/* 矢印で駅が切りかわったら「ピンポン」（みや 2026-12-22） */
+var AC0=null,LAST=-1,USER=0;function actx(){try{if(!AC0){var C=window.AudioContext||window.webkitAudioContext;if(C)AC0=new C()}if(AC0&&AC0.state=='suspended')AC0.resume()}catch(_){}return AC0}
+function pinpon(i){var c=actx();if(!c)return;var f=880,t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(f*1.04,t);o.frequency.exponentialRampToValueAtTime(f,t+.03);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.25,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.4)}window.PON=pinpon;
+function setCur(b,i){if(i>=0&&i!==LAST&&LAST>=0&&USER)pinpon(i);LAST=i;var es=sts();[].forEach.call(document.querySelectorAll('.stcur'),function(e){e.classList.remove('stcur')});if(i<0)return;if(es[i])es[i].classList.add('stcur');if(b.children[i])b.children[i].classList.add('stcur')}
 function pink(card,b,on){
   var old=card.querySelectorAll('.stpk');
   on=false; /* みや 2026-12-22：ピンクの囲みはなし */
@@ -3916,15 +3919,15 @@ function upd(b,bar){
 function hook(b){
   var card=document.querySelector('.card.tlw');if(!card)return;
   var bar=card.querySelector('.stbar');if(bar&&b.__stb)return;
-  if(bar)bar.remove();b.__stb=1;card.__pk=null;
+  if(bar)bar.remove();b.__stb=1;LAST=-1;card.__pk=null;
   bar=document.createElement('div');bar.className='stbar';bar.setAttribute('role','slider');bar.setAttribute('aria-label','矢印を左右に動かして、ストリームまとめボックスを見る');
   var n=b.children.length||6,h='<div class="ln"></div>';for(var i=0;i<n;i++)h+='<i class="dt"></i>';
   bar.innerHTML=h+ARR+'<span class="fk">矢印をうごかしてね</span>';card.appendChild(bar);
   var drag=0,off=AW/2;
   function go(x){var R=bar.getBoundingClientRect(),xs=sx(bar,b.children.length||6),p=x2p(xs,x-R.left-off+AW/2);bar.__p=p;b.scrollLeft=p2s(b,p);upd(b,bar)}
-  bar.addEventListener('pointerdown',function(e){var a=bar.querySelector('.ar').getBoundingClientRect();off=(e.clientX>=a.left&&e.clientX<=a.right)?e.clientX-a.left:AW/2;drag=1;bar.classList.add('drag');try{bar.setPointerCapture(e.pointerId)}catch(_){}go(e.clientX);e.preventDefault()});
+  bar.addEventListener('pointerdown',function(e){actx();USER=1;clearTimeout(bar.__ut);var a=bar.querySelector('.ar').getBoundingClientRect();off=(e.clientX>=a.left&&e.clientX<=a.right)?e.clientX-a.left:AW/2;drag=1;bar.classList.add('drag');try{bar.setPointerCapture(e.pointerId)}catch(_){}go(e.clientX);e.preventDefault()});
   bar.addEventListener('pointermove',function(e){if(drag)go(e.clientX)});
-  function up(){if(!drag)return;drag=0;bar.classList.remove('drag');var n=b.children.length||6,p=Math.round((bar.__p||0)*(n-1))/(n-1);bar.__p=p;b.scrollTo({left:p2s(b,p),behavior:'smooth'});upd(b,bar)}
+  function up(){if(!drag)return;bar.__ut=setTimeout(function(){USER=0},900);drag=0;bar.classList.remove('drag');var n=b.children.length||6,p=Math.round((bar.__p||0)*(n-1))/(n-1);bar.__p=p;b.scrollTo({left:p2s(b,p),behavior:'smooth'});upd(b,bar)}
   bar.addEventListener('pointerup',up);bar.addEventListener('pointercancel',up);
   if(!b.__sbs){b.__sbs=1;var f=function(){var bb=document.querySelector('.card.tlw .stbar');if(bb)upd(b,bb)};b.addEventListener('scroll',f,{passive:true});if(window.ResizeObserver)new ResizeObserver(f).observe(b)}
   upd(b,bar);setTimeout(function(){upd(b,bar)},400);setTimeout(function(){card.__pk=null;upd(b,bar)},1500);
